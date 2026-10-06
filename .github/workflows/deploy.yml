@@ -1,19 +1,31 @@
 name: Build and deploy to HostGator
 
+# Pushes to main and the nightly rebuild deploy to STAGING.
+# Production only deploys when you run this workflow by hand and choose "production".
 on:
   push:
     branches: [main]
   schedule:
     - cron: '15 8 * * *'   # nightly rebuild so upcoming appearances roll to past
   workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
 
 concurrency:
-  group: deploy
+  group: deploy-${{ github.event.inputs.target || 'staging' }}
   cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Each GitHub Environment holds its own FTP_* secrets (same names, different values).
+    environment: ${{ github.event.inputs.target || 'staging' }}
+    env:
+      TARGET: ${{ github.event.inputs.target || 'staging' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +35,16 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Set build target
+        run: |
+          if [ "$TARGET" = "production" ]; then
+            echo "SITE_URL=https://keithgoode.com" >> "$GITHUB_ENV"
+          else
+            echo "SITE_URL=https://staging.keithgoode.com" >> "$GITHUB_ENV"
+            echo "PUBLIC_STAGING=true" >> "$GITHUB_ENV"
+            echo "STAGING_HTPASSWD=${{ vars.STAGING_HTPASSWD }}" >> "$GITHUB_ENV"
+          fi
 
       - name: Build (Tina admin + Astro site)
         run: npm run build:tina
@@ -38,4 +60,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}   # e.g. /public_html/staging/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
