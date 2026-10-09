@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { services, servicesIntro } from '../data/practice';
+---
+<Base title="Services" description="Technical SEO strategy, AI search advisory, and product and platform strategy from Keith L. Goode.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>Areas of practice</h1>
+      <p class="intro">{servicesIntro}</p>
+      <div class="list">
+        {services.map((s) => (
+          <article class="item">
+            <span class="num">{s.n}</span>
+            <div>
+              <h2>{s.title}</h2>
+              <p>{s.body}</p>
+              <p><a href="/contact/">{s.cta}</a></p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="after">See how engagements run on the <a href="/approach/">approach page</a>, or review <a href="/case-studies/">case studies</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { font-size: 1.25rem; max-width: 34em; }
+  .list { margin-top: 2.5rem; border-top: 1px solid var(--border-strong); }
+  .item { display: grid; grid-template-columns: 72px 1fr; padding: 2rem 0; border-bottom: 1px solid var(--border-strong); }
+  .num { font-family: Consolas, 'Courier New', monospace; font-size: 0.8125rem; color: var(--accent-text); padding-top: 0.4rem; }
+  .item h2 { font-size: 1.5rem; color: var(--heading); margin: 0 0 0.4rem; }
+  .item p { margin: 0 0 0.75rem; max-width: 40em; }
+  .after { margin-top: 2.5rem; }
+</style>

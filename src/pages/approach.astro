@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { steps, approachIntro } from '../data/practice';
+---
+<Base title="Approach" description="From crawl to citation: how Keith L. Goode traces the discovery chain for large digital platforms.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Approach</p>
+      <h1>From crawl to citation.</h1>
+      <p class="intro">{approachIntro}</p>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <span class="num">{s.n}</span>
+            <div><h2>{s.title}</h2><p>{s.body}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="end">AI discoverability</p>
+      <p class="after">Ready to talk it through? <a href="/contact/">Get in touch</a>, or see the <a href="/services/">services</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { font-size: 1.25rem; max-width: 34em; }
+  .steps { list-style: none; margin: 2.5rem 0 0; padding: 0; background: var(--bg-alt); border: 1px solid var(--border-strong); max-width: 48rem; }
+  .steps li { display: grid; grid-template-columns: 72px 1fr; padding: 1.5rem; border-bottom: 1px solid var(--rule); }
+  .num { font-family: Consolas, 'Courier New', monospace; font-size: 0.8125rem; color: var(--text-muted); padding-top: 0.3rem; }
+  .steps h2 { font-size: 1.25rem; color: var(--heading); margin: 0 0 0.25rem; }
+  .steps p { margin: 0; font-size: 1rem; }
+  .end { max-width: 48rem; margin: 0; padding: 1.25rem 1.5rem; background: var(--deep-blue); color: var(--mineral-white); font-weight: 600; font-size: 1rem; }
+  .after { margin-top: 2.5rem; }
+</style>

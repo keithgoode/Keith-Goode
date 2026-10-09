@@ -29,6 +29,10 @@ const fullTitle = title === 'Keith L. Goode' ? title : `${title} | Keith L. Good
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#171C1E" />
+    <script is:inline>
+      // Apply a saved light/dark choice before first paint (no flash). No choice = follow the system.
+      try { var t = localStorage.getItem('kg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
     {(noindex || import.meta.env.PUBLIC_STAGING === 'true') && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

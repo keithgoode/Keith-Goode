@@ -8,9 +8,9 @@
   --deep-blue: #174A63;
   --illuminated-blue: #3A88A8;
 
-  /* Semantic */
+  /* Semantic roles, light theme (default). Dark values below. */
   --bg: var(--mineral-white);
-  --bg-alt: #FFFFFF;
+  --bg-alt: #FFFFFF;                       /* cards, panels */
   --text: var(--graphite);
   --heading: var(--obsidian);
   --heading-2: var(--deep-blue);
@@ -20,8 +20,14 @@
   --link-on-dark-hover: var(--light-gray);
   --text-muted: var(--mid-gray);
   --rule: var(--light-gray);
-  --accent: var(--deep-blue);
+  --border-strong: var(--obsidian);        /* structural borders on the homepage grid */
+  --faint: var(--light-gray);              /* placeholder lines in illustrations */
+  --accent: var(--deep-blue);              /* fills and borders */
+  --accent-text: var(--deep-blue);         /* eyebrows and small accent text */
   --accent-hover: var(--illuminated-blue);
+  --btn-bg: var(--deep-blue);
+  --btn-fg: #FFFFFF;
+  --btn-hover-bg: var(--graphite);
   --on-dark: var(--mineral-white);
   --on-dark-muted: var(--light-gray);
 
@@ -32,4 +38,53 @@
   --measure: 68ch;
   --wrap: 1120px;
   --space: clamp(1rem, 2.5vw, 1.5rem);
+
+  color-scheme: light;
+}
+
+/* Dark theme values. Applied three ways, kept in sync:
+   1. the visitor chose dark (data-theme="dark")
+   2. the visitor has not chosen and their system prefers dark
+   3. any section marked .on-dark, in either theme (always-dark bands) */
+:root[data-theme='dark'],
+.on-dark {
+  --bg: var(--obsidian);
+  --bg-alt: var(--graphite);
+  --text: var(--mineral-white);
+  --heading: var(--mineral-white);
+  --heading-2: var(--mineral-white);
+  --link: var(--mineral-white);
+  --link-hover: var(--light-gray);
+  --text-muted: var(--light-gray);
+  --rule: var(--graphite);
+  --border-strong: var(--mid-gray);
+  --faint: var(--mid-gray);
+  --accent: var(--illuminated-blue);
+  --accent-text: var(--light-gray);
+  --btn-bg: var(--mineral-white);
+  --btn-fg: var(--obsidian);
+  --btn-hover-bg: var(--light-gray);
+}
+:root[data-theme='dark'] { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: var(--obsidian);
+    --bg-alt: var(--graphite);
+    --text: var(--mineral-white);
+    --heading: var(--mineral-white);
+    --heading-2: var(--mineral-white);
+    --link: var(--mineral-white);
+    --link-hover: var(--light-gray);
+    --text-muted: var(--light-gray);
+    --rule: var(--graphite);
+    --border-strong: var(--mid-gray);
+    --faint: var(--mid-gray);
+    --accent: var(--illuminated-blue);
+    --accent-text: var(--light-gray);
+    --btn-bg: var(--mineral-white);
+    --btn-fg: var(--obsidian);
+    --btn-hover-bg: var(--light-gray);
+    color-scheme: dark;
+  }
 }
