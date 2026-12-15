@@ -46,6 +46,9 @@ jobs:
             echo "STAGING_HTPASSWD=${{ vars.STAGING_HTPASSWD }}" >> "$GITHUB_ENV"
           fi
 
+      - name: Type and schema check
+        run: npm run check
+
       - name: Build (Tina admin + Astro site)
         run: npm run build:tina
         env:

@@ -12,7 +12,7 @@ For years, I've talked about the importance of looking at your search engine opt
 
 ## The Search Experience Framework
 
-If you've seen me present at a [conference](/appearances/) or in a class setting, you've seen this pyramid framework before. I'm nothing if not consistent about this.
+If you've seen me present at a [conference](/about/speaking-and-education/) or in a class setting, you've seen this pyramid framework before. I'm nothing if not consistent about this.
 
 The Search Experience Framework, which we called URA SEO back at [seoClarity](https://seoclarity.net/), rests on a foundation of **Usability**. This is the technical foundation that insures that your site is accessible and crawlable, responsive for the latest and greatest technologies, fast loading, and nimble in the face of emerging user technologies.
 
@@ -64,4 +64,4 @@ In business, what's better than success? Replicable and Repeatable Success. And 
 
 Hopefully, I've helped you to see how to view your site's issues through the lens of a framework and then to understand how to break everything down into manageable pieces.
 
-I'd like to chat with you and see how you manage your digital marketing efforts. Catch up with me at one of my [upcoming conferences](/appearances/) and say "Hi!"
+I'd like to chat with you and see how you manage your digital marketing efforts. Catch up with me at one of my [upcoming conferences](/about/speaking-and-education/) and say "Hi!"

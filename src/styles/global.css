@@ -41,11 +41,6 @@ img { max-width: 100%; height: auto; }
   margin-bottom: 0.75rem;
 }
 .section { padding-block: clamp(2.5rem, 7vw, 5rem); }
-.section--dark { background: var(--obsidian); color: var(--on-dark-muted); }
-.section--dark h1, .section--dark h2, .section--dark h3 { color: var(--on-dark); }
-.section--dark a { color: var(--link-on-dark); }
-.section--dark a:hover { color: var(--link-on-dark-hover); }
-.section--dark .eyebrow { color: var(--on-dark-muted); }
 
 .btn {
   display: inline-block;
@@ -59,8 +54,6 @@ img { max-width: 100%; height: auto; }
 }
 .section .btn { color: var(--btn-fg); }
 .btn:hover, .section .btn:hover { background: var(--btn-hover-bg); color: var(--btn-fg); }   /* light theme: white on Graphite 13.5:1 */
-.section--dark .btn { background: var(--mineral-white); color: var(--obsidian); }
-.section--dark .btn:hover { background: var(--light-gray); color: var(--obsidian); }
 
 .grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .card {

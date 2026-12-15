@@ -1,15 +1,25 @@
 ---
 title: "Placeholder: Case study title"
-client: Client name
+organizationPlatform: "Organization / Platform"
 industry: Automotive
 disciplines: [Technical SEO]
-summary: Placeholder summary. Delete this file once the first real case study is built.
+summary: Placeholder one-sentence summary. Delete this file once the first real case study is built.
+publicSummary: Placeholder archive excerpt. Replace with 150-250 words for the Case Studies index card.
+orgType: Enterprise platform
+scale: "11,000+ sites"
+role: SEO Product Manager
+stakeholders: "Engineering, Product, Content"
+platformsTools: ["Google Search Console", "Log Analysis"]
 outcomes:
   - { metric: "+00%", label: "Placeholder metric" }
-featured: true
-draft: false
+featured: false
+draft: true
 ---
-## Challenge
+## Situation
+
+Placeholder.
+
+## Real Problem
 
 Placeholder.
 
@@ -17,6 +27,6 @@ Placeholder.
 
 Placeholder.
 
-## Results
+## Evidence and Outcomes
 
 Placeholder.

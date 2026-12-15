@@ -1,14 +1,13 @@
 ---
 const nav = [
-  { href: '/services/', label: 'Services' },
-  { href: '/approach/', label: 'Approach' },
-  { href: '/case-studies/', label: 'Case Studies' },
+  { href: '/', label: 'Home', exact: true },
   { href: '/articles/', label: 'Articles' },
-  { href: '/appearances/', label: 'Appearances' },
+  { href: '/case-studies/', label: 'Case Studies' },
   { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
+const isCurrent = (href: string, exact?: boolean) =>
+  exact ? path === href : path.startsWith(href);
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -20,10 +19,25 @@ const path = Astro.url.pathname;
     <nav aria-label="Primary">
       <ul>
         {nav.map((n) => (
-          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          <li>
+            <a href={n.href} aria-current={isCurrent(n.href, n.exact) ? 'page' : undefined}>
+              {n.label}
+            </a>
+          </li>
         ))}
         <li>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">Dark mode</button>
+          <a
+            class="nav-cta"
+            href="/contact/"
+            aria-current={path.startsWith('/contact/') ? 'page' : undefined}
+          >
+            Let's Talk
+          </a>
+        </li>
+        <li>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+            Dark mode
+          </button>
         </li>
       </ul>
     </nav>
@@ -56,17 +70,36 @@ const path = Astro.url.pathname;
   .lockup { display: inline-flex; align-items: center; gap: 1rem; text-decoration: none; }
   .lockup img { display: block; width: 32px; height: 44px; }
   .wordmark { font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--mineral-white); }
-  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-  nav a { color: var(--light-gray); text-decoration: none; font-size: 1rem; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
-  nav a:hover { color: var(--mineral-white); border-bottom-color: var(--illuminated-blue); }
-  nav a[aria-current='page'] { color: var(--mineral-white); border-bottom-color: var(--illuminated-blue); }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  nav a:not(.nav-cta) { color: var(--light-gray); text-decoration: none; font-size: 1rem; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+  nav a:not(.nav-cta):hover { color: var(--mineral-white); border-bottom-color: var(--illuminated-blue); }
+  nav a:not(.nav-cta)[aria-current='page'] { color: var(--mineral-white); border-bottom-color: var(--illuminated-blue); }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--obsidian);
+    background: var(--mineral-white);
+    border: 1px solid var(--mineral-white);
+    padding: 0.35rem 0.9rem;
+    border-radius: 0;
+  }
+  .nav-cta:hover,
+  .nav-cta[aria-current='page'] {
+    background: var(--light-gray);
+    border-color: var(--illuminated-blue);
+    color: var(--obsidian);
+  }
   .theme-toggle {
     font: inherit; font-size: 0.875rem; color: var(--mineral-white); background: transparent;
-    border: 1px solid var(--mid-gray); padding: 0.25rem 0.75rem; cursor: pointer; border-radius: 0;
+    border: 1px solid var(--mid-gray); padding: 0.3rem 0.75rem; cursor: pointer; border-radius: 0;
   }
   .theme-toggle:hover { border-color: var(--mineral-white); }
-  @media (max-width: 480px) {
-    ul { gap: 0.5rem 0.9rem; }
-    nav a { font-size: 0.9rem; }
+  @media (max-width: 600px) {
+    ul { gap: 0.5rem 1rem; }
+    nav a:not(.nav-cta) { font-size: 0.92rem; }
   }
 </style>

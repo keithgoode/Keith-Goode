@@ -10,6 +10,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const siteUrl = Astro.site?.href ?? 'https://keithgoode.com/';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -17,7 +18,7 @@ const schema = {
   description: d.summary,
   datePublished: d.publishedDate.toISOString(),
   dateModified: (d.updatedDate ?? d.publishedDate).toISOString(),
-  author: { '@type': 'Person', name: 'Keith L. Goode', alternateName: 'Keith Goode', url: 'https://keithgoode.com/' },
+  author: { '@type': 'Person', name: 'Keith L. Goode', alternateName: 'Keith Goode', url: siteUrl },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
 };
 ---

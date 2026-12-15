@@ -3,16 +3,28 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const disciplines = z.array(z.string()).default([]);
+const optionalUrl = z
+  .url()
+  .or(z.literal(''))
+  .transform((v) => (v === '' ? undefined : v))
+  .optional();
 
 const caseStudies = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/case-studies' }),
   schema: z.object({
     title: z.string(),
-    client: z.string().optional(),
+    organizationPlatform: z.string().optional(),
     industry: z.string(),
     disciplines,
     summary: z.string(),
+    publicSummary: z.string().optional(),
+    orgType: z.string().optional(),
+    scale: z.string().optional(),
+    role: z.string().optional(),
+    stakeholders: z.string().optional(),
+    platformsTools: z.array(z.string()).default([]),
     outcomes: z.array(z.object({ metric: z.string(), label: z.string() })).default([]),
+    relatedArticle: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
@@ -40,7 +52,7 @@ const appearances = defineCollection({
     event: z.string().optional(),
     date: z.coerce.date(),
     datePrecision: z.enum(['day', 'month', 'year']).default('day'),
-    url: z.string().url().optional(),
+    url: optionalUrl,
     draft: z.boolean().default(false),
   }),
 });
@@ -49,6 +61,7 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/pages' }),
   schema: z.object({
     title: z.string(),
+    eyebrow: z.string().optional(),
     description: z.string().optional(),
   }),
 });

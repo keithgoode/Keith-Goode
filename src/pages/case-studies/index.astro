@@ -22,12 +22,18 @@ const industries = [...byIndustry.keys()].sort();
           <h2>{industry}</h2>
           <div class="grid">
             {byIndustry.get(industry)!.map((c) => (
-              <Card href={`/case-studies/${c.id}/`} title={c.data.title} meta={c.data.client} summary={c.data.summary} tags={c.data.disciplines} />
+              <Card
+                href={`/case-studies/${c.id}/`}
+                title={c.data.title}
+                meta={c.data.organizationPlatform}
+                summary={c.data.publicSummary ?? c.data.summary}
+                tags={c.data.disciplines}
+              />
             ))}
           </div>
         </div>
       ))}
-      {all.length === 0 && <p>No case studies published yet.</p>}
+      {all.length === 0 && <p>Case studies coming soon.</p>}
     </div>
   </section>
 </Base>
