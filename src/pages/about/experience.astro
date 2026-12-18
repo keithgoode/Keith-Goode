@@ -9,11 +9,161 @@ const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.description}>
   <AboutNav />
+
+  <section class="exp-hero on-dark">
+    <div class="wrap exp-hero-inner">
+      <div>
+        <p class="exp-eyebrow">{entry.data.eyebrow ?? 'About'} · {entry.data.title}</p>
+        <h1>Keith L. Goode</h1>
+        <p class="exp-subtitle">Enterprise SEO, AI Discoverability &amp; Product Strategy</p>
+        <p class="exp-meta">
+          Round Rock, Texas ·
+          <a href="https://www.linkedin.com/in/keithlgoode/" rel="noopener noreferrer">LinkedIn</a> ·
+          <a href="mailto:keithlgoode@gmail.com">Email Keith</a>
+        </p>
+      </div>
+      <div class="exp-actions">
+        <a class="exp-download" href="/Keith-Goode-Resume.pdf" download="Keith-Goode-Resume.pdf">
+          Download two-page résumé (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
-    <div class="wrap prose">
-      {entry.data.eyebrow && <p class="eyebrow">{entry.data.eyebrow}</p>}
-      <h1>{entry.data.title}</h1>
+    <div class="wrap exp-body prose">
       <Content />
+      <footer class="exp-footer-cta">
+        <p>Prefer a print-ready copy for review or sharing?</p>
+        <a class="btn" href="/Keith-Goode-Resume.pdf" download="Keith-Goode-Resume.pdf">
+          Download two-page résumé (PDF)
+        </a>
+      </footer>
     </div>
   </section>
 </Base>
+
+<style>
+  .exp-hero {
+    background: var(--obsidian);
+    color: var(--mineral-white);
+    border-bottom: 3px solid var(--illuminated-blue);
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  .exp-hero-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+  .exp-eyebrow {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--light-gray);
+    margin: 0 0 0.65rem;
+  }
+  .exp-hero h1 {
+    color: var(--mineral-white);
+    margin: 0 0 0.35rem;
+  }
+  .exp-subtitle {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--light-gray);
+    margin: 0 0 0.75rem;
+  }
+  .exp-meta {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--light-gray);
+  }
+  .exp-meta a {
+    color: var(--mineral-white);
+  }
+  .exp-meta a:hover {
+    color: var(--light-gray);
+  }
+  .exp-download {
+    display: inline-block;
+    background: var(--mineral-white);
+    color: var(--obsidian);
+    border: 1px solid var(--mineral-white);
+    box-shadow: 2px 2px 0 0 var(--illuminated-blue);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+  .exp-download:hover {
+    color: var(--obsidian);
+    box-shadow: 2px 2px 0 0 var(--light-gray);
+  }
+
+  .exp-body :global(h2) {
+    margin-top: 2.75rem;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--rule);
+    color: var(--heading-2);
+  }
+  .exp-body :global(h3) {
+    margin-top: 2rem;
+    margin-bottom: 0.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1.3rem;
+    color: var(--heading);
+  }
+  .exp-body :global(h2 + h3) {
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .exp-body :global(h3 + p) {
+    margin-bottom: 0.85rem;
+    color: var(--accent-text);
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+  }
+  .exp-body :global(ul) {
+    margin: 0.5rem 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+  .exp-body :global(li) {
+    margin-bottom: 0.55rem;
+  }
+  .exp-body :global(li::marker) {
+    color: var(--illuminated-blue);
+  }
+
+  .exp-footer-cta {
+    margin-top: 3rem;
+    padding: 1.75rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .exp-footer-cta p {
+    margin: 0;
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .exp-footer-cta .btn {
+    border-radius: 0;
+  }
+</style>

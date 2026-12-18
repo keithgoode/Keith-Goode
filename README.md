@@ -10,12 +10,11 @@ Astro static site + TinaCMS editor, deployed to HostGator by GitHub Actions.
   - `/about/experience/` — Professional Experience
   - `/about/publications-and-inventions/` — Publications & Inventions (includes archived external articles)
   - `/about/speaking-and-education/` — Speaking & Education (filterable Appearances collection)
-  - `/about/cv/` — Curriculum Vitae
 - `/contact/` — Let's Talk (persistent CTA)
 
 ## Structure
 - `content/` : all editable content (Markdown/JSON). Tina edits these files.
-  - `pages/home.json`, `pages/about.md`, `pages/experience.md`, `pages/publications-and-inventions.md`, `pages/speaking-and-education.md`, `pages/cv.md`, `pages/contact.md`
+  - `pages/home.json`, `pages/about.md`, `pages/experience.md`, `pages/publications-and-inventions.md`, `pages/speaking-and-education.md`, `pages/contact.md`
   - `case-studies/`, `articles/`, `appearances/`, `archive/archived-articles.json`
 - `src/content.config.ts` : content schemas (Astro). `tina/config.ts` : editor schema. Keep the two in sync.
 - `src/styles/tokens.css` : brand palette and type tokens.

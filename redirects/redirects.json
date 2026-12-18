@@ -1,6 +1,7 @@
 {
   "_note": "Old WordPress URL -> new URL. Edit here, then run `npm run build`; public/.htaccess is regenerated.",
   "exact": [
+    { "from": "/about/cv/", "to": "/about/experience/" },
     { "from": "/appearances/", "to": "/about/speaking-and-education/" },
     { "from": "/calendar/", "to": "/about/speaking-and-education/" },
     { "from": "/conferences-and-events/", "to": "/about/speaking-and-education/" },

@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import AboutNav from '../../components/AboutNav.astro';
 import { getEntry, render } from 'astro:content';
+import portrait from '../../assets/kg-about-portrait.jpg';
 
 const entry = await getEntry('pages', 'about');
 if (!entry) throw new Error('Missing page: about');
@@ -9,11 +11,135 @@ const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.description}>
   <AboutNav />
-  <section class="section">
-    <div class="wrap prose">
-      {entry.data.eyebrow && <p class="eyebrow">{entry.data.eyebrow}</p>}
-      <h1>{entry.data.title}</h1>
+
+  <section class="about-hero">
+    <div class="wrap about-hero-grid">
+      <div class="about-intro">
+        {entry.data.eyebrow && <p class="eyebrow">{entry.data.eyebrow}</p>}
+        <h1>{entry.data.title}</h1>
+        <p class="about-epigraph">
+          Curiosity has been the one constant in a life otherwise characterized by change.
+        </p>
+      </div>
+      <figure class="about-portrait">
+        <Image
+          src={portrait}
+          alt="Portrait of Keith L. Goode in his study"
+          width={560}
+          quality={82}
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section about-story-section">
+    <div class="wrap about-body prose">
       <Content />
+      <footer class="about-next">
+        <p>Looking for career history and credentials?</p>
+        <a class="btn" href="/about/experience/">View Professional Experience</a>
+      </footer>
     </div>
   </section>
 </Base>
+
+<style>
+  .about-hero {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--rule);
+    padding-block: clamp(2.5rem, 6vw, 4.25rem);
+  }
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .about-intro h1 {
+    margin: 0 0 1.25rem;
+  }
+  .about-epigraph {
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--heading);
+    margin: 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--illuminated-blue);
+    max-width: 34ch;
+  }
+  .about-portrait {
+    margin: 0;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    padding: 0.75rem;
+    justify-self: end;
+    max-width: 420px;
+    width: 100%;
+  }
+  .about-portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: saturate(88%) contrast(102%);
+  }
+
+  .about-story-section {
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+  }
+  .about-body :global(h2) {
+    margin-top: 2.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--heading-2);
+  }
+  .about-body :global(blockquote) {
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--bg-alt);
+    border-left: 3px solid var(--illuminated-blue);
+    font-style: italic;
+    font-size: 1.18rem;
+    line-height: 1.55;
+    color: var(--heading);
+  }
+  .about-body :global(blockquote p) {
+    margin: 0;
+  }
+
+  .about-next {
+    margin-top: 3rem;
+    padding: 1.75rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .about-next p {
+    margin: 0;
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .about-next .btn {
+    border-radius: 0;
+  }
+
+  @media (max-width: 780px) {
+    .about-hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-portrait {
+      justify-self: start;
+      max-width: 380px;
+    }
+  }
+</style>
