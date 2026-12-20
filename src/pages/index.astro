@@ -1,18 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import home from '../../content/pages/home.json';
-import headshot from '../assets/kg-headshot-portrait.png';
+import headshot from '../assets/kg-about-portrait.jpg';
+import { buildPersonSchema } from '../data/schema';
 
 const siteUrl = Astro.site?.href ?? 'https://keithgoode.com/';
+const optimizedHeadshot = await getImage({ src: headshot, width: 920, format: 'jpeg', quality: 82 });
 const person = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Keith L. Goode',
-  alternateName: 'Keith Goode',
-  jobTitle: 'SEO Product Manager',
-  url: siteUrl,
+  ...buildPersonSchema({
+    siteUrl,
+    imageUrl: new URL(optimizedHeadshot.src, siteUrl).href,
+  }),
 };
 
 const allCaseStudies = await getCollection('caseStudies', (e) => !e.data.draft);
@@ -166,7 +167,7 @@ const articles = (await getCollection('articles', (e) => !e.data.draft))
   <!-- About -->
   <section class="hp-about wrap" id="about">
     <div class="hp-photo">
-      <Image src={headshot} alt="Portrait of Keith L. Goode" width={840} quality={80} loading="lazy" />
+      <Image src={headshot} alt="Portrait of Keith L. Goode" width={920} quality={82} loading="lazy" />
     </div>
     <div class="hp-about-copy">
       {home.aboutTeaser.eyebrow && <p class="hp-eyebrow">{home.aboutTeaser.eyebrow}</p>}
@@ -295,8 +296,8 @@ const articles = (await getCollection('articles', (e) => !e.data.draft))
   .hp-card--dark { background: var(--obsidian); border-color: var(--graphite); }
 
   .hp-about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 4rem; align-items: center; padding-block: 7.5rem; }
-  .hp-photo { background: var(--bg-alt); border: 1px solid var(--border-strong); padding: 1rem; max-width: 420px; }
-  .hp-photo :global(img) { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(25%) saturate(75%); }
+  .hp-photo { background: var(--bg-alt); border: 1px solid var(--border-strong); padding: 1rem; max-width: 460px; }
+  .hp-photo :global(img) { display: block; width: 100%; height: auto; filter: saturate(88%) contrast(102%); }
   .hp-about-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   .hp-about-copy h2 { margin: 0; }
   .hp-about-copy p { margin: 0; }

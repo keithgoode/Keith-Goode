@@ -1,8 +1,9 @@
 ---
 title: About Keith
 eyebrow: About
-description: Curiosity, leadership, literature, systems thinking, and reinvention — the personal story of Keith L. Goode.
+description: 'Curiosity, leadership, literature, systems thinking, and reinvention — the personal story of Keith L. Goode.'
 ---
+
 I come from humble beginnings in the beautiful Blue Ridge Mountains of Western North Carolina. It's a part of the world that lends itself to contemplation, where the mountains seem to recede endlessly into successive shades of blue and where, occasionally, the simplest pleasures are the most profound.
 
 I suspect some part of me is still there.
@@ -11,7 +12,7 @@ I suspect some part of me is still there.
 
 My years at the University of North Carolina at Asheville were formative in ways that extended well beyond the classroom. It was there that I began to understand the privilege and responsibility of leadership, as well as the satisfaction of building something that might outlive my involvement in it.
 
-During my time at UNCA, I had the somewhat unusual opportunity to serve in all three branches of student government, beginning as a Student Court Justice, followed by a term as Commuter Senator, and eventually serving as Student Body President during the 1992–1993 academic year.
+During my time at UNCA, I had the somewhat unusual opportunity to serve in all three branches of student government, beginning as a Student Court Justice, followed by a term as Commuter Senator, a year spent on the Cabinet of the President, and eventually serving as Student Body President during the 1992–1993 academic year.
 
 I also founded Greenfest, an initiative born of my interest in environmental awareness and stewardship, and was one of the founding fathers of the Mu Eta chapter of Sigma Nu Fraternity.
 

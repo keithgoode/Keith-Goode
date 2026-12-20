@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, getEntry, render } from 'astro:content';
+import { buildAuthorRef } from '../../data/schema';
 
 export async function getStaticPaths() {
   const all = await getCollection('caseStudies', (e) => !e.data.draft);
@@ -25,11 +26,14 @@ const atAGlance = [
 const siteUrl = Astro.site?.href ?? 'https://keithgoode.com/';
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': 'CreativeWork',
+  name: d.title,
   headline: d.title,
   description: d.summary,
-  author: { '@type': 'Person', name: 'Keith L. Goode', alternateName: 'Keith Goode', url: siteUrl },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  about: d.industry,
+  ...(d.disciplines.length > 0 ? { keywords: d.disciplines.join(', ') } : {}),
+  author: buildAuthorRef(siteUrl),
+  mainEntityOfPage: new URL(Astro.url.pathname, siteUrl).href,
 };
 ---
 <Base title={d.title} description={d.summary} type="article">

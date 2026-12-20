@@ -2,12 +2,32 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import { getCollection } from 'astro:content';
+import { buildCollectionPageSchema } from '../../data/schema';
 
 const all = (await getCollection('articles', (e) => !e.data.draft))
   .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf());
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+
+const title = 'Articles';
+const description = 'Articles on SEO, search strategy and digital product management.';
+const siteUrl = Astro.site?.href ?? 'https://keithgoode.com/';
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const collectionSchema = buildCollectionPageSchema({
+  siteUrl,
+  pageUrl,
+  title,
+  description,
+  items: all.map((a) => ({
+    type: 'Article',
+    name: a.data.title,
+    url: new URL(`/articles/${a.id}/`, siteUrl).href,
+    description: a.data.summary,
+    datePublished: a.data.publishedDate.toISOString(),
+  })),
+});
 ---
-<Base title="Articles" description="Articles on SEO, search strategy and digital product management.">
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Writing</p>
