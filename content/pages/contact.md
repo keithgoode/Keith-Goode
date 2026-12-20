@@ -1,6 +1,6 @@
 ---
 title: Let's Talk
 eyebrow: Contact
-description: Contact Keith L. Goode for speaking, media inquiries, or connecting on enterprise search and AI visibility.
+description: Reach out to Keith L. Goode regarding speaking, media commentary, or enterprise search and AI discoverability.
 ---
-For speaking, media, or professional inquiries, email [keith@keithgoode.com](mailto:keith@keithgoode.com).
+Have a question about enterprise search, AI discoverability, speaking, or media commentary? Send a brief note below and I’ll follow up directly.

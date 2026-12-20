@@ -12,6 +12,282 @@ const { Content } = await render(entry);
       {entry.data.eyebrow && <p class="eyebrow">{entry.data.eyebrow}</p>}
       <h1>{entry.data.title}</h1>
       <Content />
+
+      <form
+        class="contact-form"
+        action="/api/contact.php"
+        method="post"
+        novalidate
+        data-contact-form
+      >
+        <!-- Honeypot field for bot filtering (hidden from humans and screen readers) -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="renderedAt" value="" data-rendered-at />
+
+        <div class="field">
+          <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            maxlength="100"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="field">
+          <label for="company">Company <span class="opt">(optional)</span></label>
+          <input
+            id="company"
+            name="company"
+            type="text"
+            maxlength="100"
+            autocomplete="organization"
+          />
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="topic">What would you like to talk about? <span class="req" aria-hidden="true">*</span></label>
+            <span class="char-count" data-char-count aria-live="polite">0 / 250</span>
+          </div>
+          <textarea
+            id="topic"
+            name="topic"
+            rows="4"
+            required
+            maxlength="250"
+            data-topic-input
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn submit-btn" data-submit-btn>Send message</button>
+        </div>
+
+        <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+      </form>
     </div>
   </section>
 </Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const renderedInput = document.querySelector<HTMLInputElement>('[data-rendered-at]');
+  const topicInput = document.querySelector<HTMLTextAreaElement>('[data-topic-input]');
+  const charCount = document.querySelector<HTMLElement>('[data-char-count]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-submit-btn]');
+  const statusEl = document.querySelector<HTMLElement>('[data-form-status]');
+
+  if (renderedInput) {
+    renderedInput.value = String(Date.now());
+  }
+
+  function updateCount() {
+    if (!topicInput || !charCount) return;
+    const len = topicInput.value.length;
+    charCount.textContent = `${len} / 250`;
+    charCount.dataset.nearLimit = String(len >= 225);
+  }
+  topicInput?.addEventListener('input', updateCount);
+  updateCount();
+
+  function setStatus(message: string, kind: 'success' | 'error') {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.dataset.kind = kind;
+    statusEl.hidden = false;
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const company = String(data.get('company') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const topic = String(data.get('topic') ?? '').trim();
+    const website = String(data.get('website') ?? '').trim();
+    const renderedAt = Number(data.get('renderedAt') ?? 0);
+
+    if (!name) {
+      setStatus('Please enter your name.', 'error');
+      form.querySelector<HTMLInputElement>('#name')?.focus();
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('Please enter a valid email address.', 'error');
+      form.querySelector<HTMLInputElement>('#email')?.focus();
+      return;
+    }
+    if (!topic) {
+      setStatus('Please share a brief note about what you would like to talk about.', 'error');
+      topicInput?.focus();
+      return;
+    }
+    if (topic.length > 250) {
+      setStatus('Your message must be 250 characters or fewer.', 'error');
+      topicInput?.focus();
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (statusEl) statusEl.hidden = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, company, email, topic, website, renderedAt }),
+      });
+      const payload = await res.json().catch(() => null);
+      if (res.ok && payload?.ok) {
+        form.reset();
+        updateCount();
+        if (renderedInput) renderedInput.value = String(Date.now());
+        setStatus(payload.message || 'Thank you. Your message has been sent.', 'success');
+      } else {
+        setStatus(
+          payload?.message || 'Unable to send your message right now. Please try again shortly.',
+          'error'
+        );
+      }
+    } catch {
+      setStatus('Unable to reach the server right now. Please try again shortly.', 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+      }
+    }
+  });
+</script>
+
+<style>
+  .contact-form {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--heading);
+  }
+  .req {
+    color: var(--illuminated-blue);
+  }
+  .opt {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .char-count {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .char-count[data-near-limit='true'] {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    padding: 0.7rem 0.85rem;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 6.5rem;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--illuminated-blue);
+    outline-offset: 2px;
+  }
+  .form-actions {
+    margin-top: 0.25rem;
+  }
+  .submit-btn {
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.75rem;
+  }
+  .submit-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .form-status {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--bg);
+    font-size: 0.98rem;
+    color: var(--heading);
+  }
+  .form-status[data-kind='error'] {
+    border-left-color: #B42318;
+  }
+  @media (max-width: 600px) {
+    .contact-form {
+      padding: 1.35rem;
+    }
+  }
+</style>
