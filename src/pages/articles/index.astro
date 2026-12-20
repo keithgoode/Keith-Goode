@@ -23,6 +23,7 @@ const collectionSchema = buildCollectionPageSchema({
     url: new URL(`/articles/${a.id}/`, siteUrl).href,
     description: a.data.summary,
     datePublished: a.data.publishedDate.toISOString(),
+    dateModified: (a.data.updatedDate ?? a.data.publishedDate).toISOString(),
   })),
 });
 ---

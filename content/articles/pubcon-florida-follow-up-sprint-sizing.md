@@ -2,52 +2,65 @@
 title: "Pubcon Florida Follow-up: Sprint Sizing"
 topic: "Agile Marketing"
 disciplines: ["SEO Strategy", "Agile Marketing"]
-summary: "Follow-up to my Pubcon Florida main-stage session on Agile for marketing, answering the most common question: how to size sprint work."
+summary: "How to use Fibonacci story points to size marketing work, compare estimates, and decide what your team can reasonably take on in a sprint."
 publishedDate: 2019-03-12
-featured: false
+updatedDate: 2026-12-20
+featured: true
 draft: false
 ---
 
-![Sprint sizing](/images/articles/Spring-Sizing-Featured-Image.jpg)
+What a fantastic few days I had in Fort Lauderdale attending the annual Pubcon Florida conference. This was the first Pubcon for which I would be presenting on the main stage, and my topic was a doozy — Agile Methodology for Marketing. Not surprisingly, there were some questions around one of the most misunderstood aspects of Agile, which is sprint sizing.
 
-What a fantastic few days I had in Fort Lauderdale attending the annual Pubcon Florida conference. This was the first Pubcon for which I would be presenting on the main stage, and my topic was a doozy - Agile Methodology for Marketing. Not surprisingly, there were some questions around one of the most misunderstood aspects of Agile, which is **Sprint Sizing**.
+[Agile Marketing: Embracing Difference and Imprecision for Consistent Success](https://www.slideshare.net/slideshow/agile-marketing-embracing-difference-and-imprecision-for-consistent-success/134938948) from [Keith Goode](https://www.slideshare.net/AustinOtaku)
 
 ## Agile Marketing
 
-In general, I think the audience was on board with the idea of appropriating this development methodology for marketing. It makes sense to align teams of disparate skillsets around specific topics, campaigns, products or services. It overcomes the common barrier of internal silos, varying team priorities, and budgeting constraints. And it encourages the team to strive not for perfection but collaboration and iteration.
+In general, I think the audience was on board with the idea of appropriating this development methodology for marketing. It makes sense to align teams of disparate skill sets around specific topics, campaigns, products, or services. It helps overcome the common barriers of internal silos, varying team priorities, and budgeting constraints. And it encourages the team to collaborate and iterate without getting hung up on perfection.
 
-Sprint Sizing, though, seems a lot more challenging than it really is. If you mention any level of mathematics or refer, as I did, to Fibonacci sequences, that seems a bridge too far. If numbers are involved, they must add up to something, right?
+Sprint sizing, though, seems a lot more challenging than it really is. If you mention any level of mathematics or refer, as I did, to the Fibonacci sequence, that seems a bridge too far. If numbers are involved, they must add up to something, right?
 
-Fortunately, Agile, by its very nature, is agile, and as I mentioned in my presentation, there are very few hard-set rules. It's the same with Sizing.
+[Casie Gillette](https://x.com/Casieg/status/1103729443028254721) summed it up nicely when she [asked](https://x.com/Casieg/status/1103737914377281536), “So...they have to all add up?”
 
-## What is Sizing?
+Fortunately, Agile, by its very nature, is agile, and as I mentioned in my presentation, there are very few hard-and-fast rules. It’s the same with sizing.
 
-Sizing in the process by which you evaluate all of the user stories in your backlog and determine how many team members will be needed over what period of time before they're complete. (By the way, *user stories* are simply the requests made by the Product Owner.) It is a highly collaborative process in which the Scrum Master and the individual team members make estimates based on the team member's bandwidth and skillset. Two team members may give completely different estimates for the same user story based on their own abilities, and in Agile, this is perfectly acceptable.
+## What Is Sizing?
 
-![Fibonacci sequence visualization](/images/articles/fibbonacci.jpg)
+Sizing is the process by which you evaluate the user stories in your backlog and estimate the effort involved in completing each one. (By the way, a *user story* is simply a description of what someone wants to be able to do and why.)
 
-In my presentation, I recommended using the Fibonacci Sequence as a way to measure the effort required to deliver on a User Story over the course of a sprint, which can vary based on your organization's adoption of Agile, but really shouldn't be more than 2 weeks. The sequence is basically a set of numbers that are the sum of their previous two numbers. 1, 2, 3, 5, 8, 13, 21, 34, and so on, and they can be used to assign a value of very easy to immensely difficult. Due to the growing distance between the numbers, it forces you to choose the higher number between two. Plus, even if you over-estimate, you stand a good chance of avoiding team-member burnout.
+It’s a highly collaborative process. The people who’ll be doing the work make the estimates, and the Scrum Master can help facilitate the discussion. Two team members may give completely different estimates for the same user story based on their own experience, and in Agile, this is perfectly acceptable.
 
-The key to understanding Fibonacci sizing is that once you establish your baseline of effort, you'll automatically know how much you can fit into a sprint. The baseline is quite simple. If one of the user stories takes one team member the full sprint to complete, that would be the baseline measure for the rest of your user stories.
+In fact, if one person gives a story a 2 and another gives it an 8, I’m far more interested in finding out what the second person knows that the first person doesn’t than I am in averaging the two numbers.
 
-- If you have lots of smaller user stories, your baseline number might be a 3. Any item that might take a third of a sprint to complete for one person would then be a 1.
-- If your user stories are moderate in difficulty, your baseline might be a 2.
-- Anything taking 2 team members the entire sprint working together would be a 5.
+In my presentation, I recommended using the Fibonacci sequence as a way to estimate the relative effort required to deliver on a user story. I prefer two-week sprints for marketing teams, although the [Scrum Guide](https://scrumguides.org/scrum-guide.html) allows for sprints of up to one month.
 
-Once you've set your baseline, you can figure out how many items you can fit into a two-week sprint. If your baseline is 2 and you have 6 team members in your Scrum team (minus the Scrum Master, of course), your max number would be 13. If you have the maximum number of Scrum Team members, 9, then your max number would be 21.
+The sequence is basically a set of numbers in which each number is the sum of the previous two. For sizing, we use 1, 2, 3, 5, 8, 13, 21, 34, and so on. You can use these numbers, called *story points*, to assign a value to anything from very easy to immensely difficult. As the distance between the numbers grows, you spend a lot less time arguing over whether something is a 12 or a 13.
 
-No. Those numbers don't add up. The additional padding is there for a reason. It ensures that you hit your goal without burning out your team in the process.
+![The Fibonacci scale of 1, 2, 3, 5, 8, and 13 alongside a matrix comparing effort with expected impact.](/images/articles/fibonacci-sizing-and-loe-loi-matrix.jpg)
 
-![Sizing grid chart](/images/articles/Sizing-Grid-4.png)
+For the moment, concentrate on the numbers on the left. The grid on the right comes in handy when you’re deciding [which stories to work on first](/articles/seo-framework-strategy-meaningful-tasks/).
 
-Beyond the sizing aspect of it, which seems way more daunting than it really is, performance marketers then have to figure out how to tweak this development methodology for marketing. Some of the questions you might ask to get that understanding of how to size your efforts are:
+The key to understanding Fibonacci sizing is to establish a baseline of effort. The baseline is quite simple. Pick something your team has done often enough that everyone has a pretty good idea of what’s involved.
 
-- How long would it take you to research, write and optimize a blog post?
-- How long would it take to verify ownership of a site for Google Search Console?
+- If researching, writing, and optimizing a typical blog post is your baseline, you might give it a 3.
+- Updating a few links in an existing post might be a 1.
+- If you have to interview two subject matter experts and reconcile their feedback before you can publish the post, you might give it a 5.
+
+So, do the numbers have to add up to something?
+
+Well, yes. If you do all three, you’ve completed 9 points’ worth of work. And, no, 9 isn’t a Fibonacci number. The sequence applies to the individual stories. The total can be anything.
+
+How much can you fit into a two-week sprint? If your team completed 12, 13, and 14 points’ worth of work in the last three sprints, 13 is a reasonable starting point for the conversation. Now, what if the only person on your team who can publish to the site is on vacation next week?
+
+This is where you take the team’s bandwidth into consideration. The whole idea is to hit your goal without burning out your team in the process.
+
+Beyond the sizing aspect of it, which seems way more daunting than it really is, performance marketers then have to figure out how to tweak this development methodology for marketing. Here are some of the questions you might ask to get a feel for how to size your efforts.
+
+- How long would it take you to research, write, and optimize a blog post?
+- How long would it take to verify ownership of a site in Google Search Console?
 - How long would it take you to perform a competitive keyword gap analysis (minus brand terms) for a site?
-- How long would you need to identify the top 100 lowest quality scores for our PPC campaigns?
+- How long would you need to identify the 100 keywords with the lowest Quality Scores in our PPC campaigns?
 - How long does it take you to put together a report for a quarterly business review?
 
-There are so many cool facets to the Agile Methodology, and its probably worth any senior-level team member's time to become familiar with it. If you're interested in getting Scrum certified, there are a few options that I link to within my presentation. I am Scrum Master Certified through an organization called Scrum Alliance. Learn more about their [Scrum certification programs](https://www.scrumalliance.org/).
+Take that second question. Do you already have access to the site’s DNS records, or do you have to put in a ticket with IT? Now you know why I want to talk to the person who gave it an 8.
 
-![Scrum Master Certified seal](/images/articles/seal-csm.png)
+There are so many cool facets to Agile methodology, and it’s probably worth any senior-level team member’s time to become familiar with it. If you’re interested in getting Scrum certified, there are a few options that I link to within my presentation. I earned my Scrum Master certification through an organization called Scrum Alliance. Learn more about their [Scrum certification programs](https://www.scrumalliance.org/).

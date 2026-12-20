@@ -100,6 +100,7 @@ export interface CollectionItem {
   url: string;
   description?: string;
   datePublished?: string;
+  dateModified?: string;
 }
 
 export interface CollectionPageOptions {
@@ -140,6 +141,7 @@ export function buildCollectionPageSchema({
           url: item.url,
           ...(item.description ? { description: item.description } : {}),
           ...(item.datePublished ? { datePublished: item.datePublished } : {}),
+          ...(item.dateModified ? { dateModified: item.dateModified } : {}),
           author,
         },
       })),

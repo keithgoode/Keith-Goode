@@ -17,10 +17,12 @@ const schema = {
   '@type': 'Article',
   headline: d.title,
   description: d.summary,
+  articleSection: d.topic,
+  ...(d.disciplines.length > 0 ? { keywords: d.disciplines.join(', ') } : {}),
   datePublished: d.publishedDate.toISOString(),
   dateModified: (d.updatedDate ?? d.publishedDate).toISOString(),
   author: buildAuthorRef(siteUrl),
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  mainEntityOfPage: new URL(Astro.url.pathname, siteUrl).href,
 };
 ---
 <Base title={d.title} description={d.summary} type="article">
