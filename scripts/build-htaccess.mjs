@@ -15,7 +15,7 @@ lines.push(
   'RewriteEngine On',
   'ErrorDocument 404 /404.html',
   'Options -Indexes',
-  'DirectoryIndex index.html',
+  'DirectoryIndex index.html index.php',
   ''
 );
 
@@ -30,10 +30,22 @@ if (isStaging && htpasswd) {
   );
 }
 
+const esc = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Protect addon domains / subdomains living in subdirectories of public_html:
+// skip all keithgoode.com rewrite rules when the request is for another host.
+if (!isStaging) {
+  lines.push(
+    '# Do not apply keithgoode.com rules to addon domains inside public_html',
+    `RewriteCond %{HTTP_HOST} !^(www\\.)?${esc(canonicalHost)}$ [NC]`,
+    'RewriteRule ^ - [L]',
+    ''
+  );
+}
+
 // Run legacy WordPress redirects BEFORE generic HTTPS/www canonicalization
 // so http://(www.)domain/old-url redirects in a single 301 hop.
 lines.push('# Old WordPress URLs (single-hop 301 to canonical origin)');
-const esc = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 for (const r of exact) {
   const path = r.from.replace(/^\//, '').replace(/\/$/, '');
   lines.push(`RewriteRule ^${esc(path)}/?$ ${origin}${r.to} [R=301,L]`);
@@ -46,8 +58,9 @@ for (const r of patterns) {
 lines.push('', '# Force HTTPS and canonical host (strip www in production)');
 if (!isStaging) {
   lines.push(
-    'RewriteCond %{HTTPS} !=on [OR]',
-    `RewriteCond %{HTTP_HOST} !^${esc(canonicalHost)}$ [NC]`,
+    `RewriteCond %{HTTP_HOST} ^www\\.${esc(canonicalHost)}$ [NC,OR]`,
+    'RewriteCond %{HTTPS} !=on',
+    `RewriteCond %{HTTP_HOST} ^(www\\.)?${esc(canonicalHost)}$ [NC]`,
     `RewriteRule ^ ${origin}%{REQUEST_URI} [R=301,L]`
   );
 } else {
