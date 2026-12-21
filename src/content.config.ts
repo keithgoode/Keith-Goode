@@ -30,6 +30,17 @@ const caseStudies = defineCollection({
   }),
 });
 
+const videoSchema = z
+  .object({
+    url: z.string(),
+    title: z.string(),
+    description: z.string(),
+    uploadDate: z.string(),
+    duration: z.string().optional(),
+    caption: z.string().optional(),
+  })
+  .optional();
+
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/articles' }),
   schema: z.object({
@@ -39,6 +50,7 @@ const articles = defineCollection({
     summary: z.string(),
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    video: videoSchema,
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),

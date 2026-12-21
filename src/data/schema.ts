@@ -57,6 +57,51 @@ export function buildPersonSchema({ siteUrl, imageUrl }: PersonOptions) {
   };
 }
 
+export function extractYouTubeId(input: string): string | null {
+  const trimmed = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+export interface VideoObjectOptions {
+  siteUrl: string;
+  url: string;
+  title: string;
+  description: string;
+  uploadDate: string;
+  duration?: string;
+}
+
+export function buildVideoObjectSchema({
+  siteUrl,
+  url,
+  title,
+  description,
+  uploadDate,
+  duration,
+}: VideoObjectOptions) {
+  const id = extractYouTubeId(url);
+  if (!id) return null;
+
+  return {
+    '@type': 'VideoObject',
+    name: title,
+    description,
+    thumbnailUrl: [
+      `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    ],
+    uploadDate,
+    ...(duration ? { duration } : {}),
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${id}`,
+    author: buildAuthorRef(siteUrl),
+  };
+}
+
 export function buildAuthorRef(siteUrl: string) {
   const normalizedSite = siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`;
   return {

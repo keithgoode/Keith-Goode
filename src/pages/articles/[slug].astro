@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import { getCollection, render } from 'astro:content';
-import { buildAuthorRef } from '../../data/schema';
+import { buildAuthorRef, buildVideoObjectSchema } from '../../data/schema';
 
 export async function getStaticPaths() {
   const all = await getCollection('articles', (e) => !e.data.draft);
@@ -11,7 +12,21 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
 const siteUrl = Astro.site?.href ?? 'https://keithgoode.com/';
+const videoSchema = d.video
+  ? buildVideoObjectSchema({
+      siteUrl,
+      url: d.video.url,
+      title: d.video.title,
+      description: d.video.description,
+      uploadDate: d.video.uploadDate,
+      duration: d.video.duration,
+    })
+  : null;
+
+const hasInlineVideo = Boolean(entry.body && entry.body.includes('data-yt-id='));
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -23,6 +38,7 @@ const schema = {
   dateModified: (d.updatedDate ?? d.publishedDate).toISOString(),
   author: buildAuthorRef(siteUrl),
   mainEntityOfPage: new URL(Astro.url.pathname, siteUrl).href,
+  ...(videoSchema ? { video: videoSchema } : {}),
 };
 ---
 <Base title={d.title} description={d.summary} type="article">
@@ -36,7 +52,49 @@ const schema = {
         {d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString()}>{fmt(d.updatedDate)}</time></>}
       </p>
       <Content />
+      {d.video && !hasInlineVideo && (
+        <YouTubeEmbed url={d.video.url} title={d.video.title} caption={d.video.caption} />
+      )}
       <p>{d.disciplines.map((t) => <span class="tag">{t}</span>)}</p>
     </div>
   </section>
 </Base>
+
+<script>
+  // Hydrate both <YouTubeEmbed> components and inline Markdown .yt-embed figures
+  document.querySelectorAll<HTMLElement>('.yt-embed[data-yt-id]').forEach((el) => {
+    const id = el.dataset.ytId;
+    const title = el.dataset.ytTitle || 'YouTube video';
+    if (!id) return;
+
+    let trigger = el.querySelector<HTMLButtonElement>('.yt-trigger');
+    if (!trigger) {
+      const caption = el.querySelector('figcaption');
+      el.querySelectorAll(':scope > :not(figcaption)').forEach((n) => n.remove());
+      trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'yt-trigger';
+      trigger.setAttribute('aria-label', `Play video: ${title}`);
+      trigger.innerHTML = `
+        <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" width="1280" height="720" />
+        <span class="yt-play" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z" /></svg>
+        </span>
+      `;
+      if (caption) el.insertBefore(trigger, caption);
+      else el.appendChild(trigger);
+    }
+
+    trigger.addEventListener('click', () => {
+      const frameWrap = document.createElement('div');
+      frameWrap.className = 'yt-frame';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      frameWrap.appendChild(iframe);
+      trigger!.replaceWith(frameWrap);
+    });
+  });
+</script>

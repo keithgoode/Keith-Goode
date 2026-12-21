@@ -5,6 +5,13 @@ disciplines: ["SEO Strategy", "Agile Marketing", "Technical SEO"]
 summary: "Use the Three C’s of SEO to organize audit findings, weigh effort against impact, and turn search strategy into user stories your team can tackle in a sprint."
 publishedDate: 2019-03-21
 updatedDate: 2026-12-20
+video:
+  url: "https://youtu.be/kQb4xpYhxlg"
+  title: "SEO Prioritization Framework and Sizing"
+  description: "This video illustrates how to take audit results for SEO/AIO/GEO, categorize each item according to the Three C's of SEO, group together similar stories into epics, size each item, and plot them on the Level of Effort/Level of Impact matrix."
+  uploadDate: "2026-12-21T07:44:04-08:00"
+  duration: "PT0M50S"
+  caption: "SEO Prioritization Framework and Sizing (0:50) — categorizing audit items into the Three C's, grouping epics, sizing stories, and plotting effort vs. impact."
 featured: true
 draft: false
 ---
@@ -104,6 +111,11 @@ Once you’ve fixed it, by all means, rerun the crawl. But how many people are n
 Sizing each of these stories and determining which tasks need to be broken down further or assigned to more than one team member is a process that’s as unique as your team and its members. As I mentioned in my [previous post on sprint sizing](/articles/pubcon-florida-follow-up-sprint-sizing/), what one person might accomplish in a single sprint might take another team member two sprints. A lot depends on where they are in their own career and how much bandwidth they have.
 
 The entire point of sizing is to be able to get a line of sight on a solution and to accomplish your goals without burning out your team members. The additional benefit of using Agile methodology is that you can develop the habit of iterating toward perfection without demanding perfect results every time.
+
+<figure class="yt-embed" data-yt-id="kQb4xpYhxlg" data-yt-title="SEO Prioritization Framework and Sizing">
+  <a href="https://www.youtube.com/watch?v=kQb4xpYhxlg" rel="noopener noreferrer">Watch: SEO Prioritization Framework and Sizing on YouTube</a>
+  <figcaption>SEO Prioritization Framework and Sizing (0:50) — categorizing audit items into the Three C’s, grouping epics, sizing stories, and plotting effort vs. impact.</figcaption>
+</figure>
 
 ## Summary
 

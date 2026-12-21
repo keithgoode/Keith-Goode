@@ -1,0 +1,36 @@
+---
+import { extractYouTubeId } from '../data/schema';
+
+interface Props {
+  url: string;
+  title: string;
+  caption?: string;
+}
+
+const { url, title, caption } = Astro.props;
+const videoId = extractYouTubeId(url);
+---
+{videoId && (
+  <figure class="yt-embed" data-yt-id={videoId} data-yt-title={title}>
+    <button
+      type="button"
+      class="yt-trigger"
+      aria-label={`Play video: ${title}`}
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        alt={title}
+        loading="lazy"
+        decoding="async"
+        width="1280"
+        height="720"
+      />
+      <span class="yt-play" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72L19 12 8 5.14z" />
+        </svg>
+      </span>
+    </button>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
