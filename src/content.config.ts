@@ -3,6 +3,16 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const disciplines = z.array(z.string()).default([]);
+const optionalStr = z
+  .string()
+  .transform((v) => (v.trim() === '' ? undefined : v.trim()))
+  .optional();
+const socialFields = {
+  ogTitle: optionalStr,
+  ogDescription: optionalStr,
+  ogImage: optionalStr,
+  ogImageAlt: optionalStr,
+};
 const optionalUrl = z
   .url()
   .or(z.literal(''))
@@ -25,6 +35,7 @@ const caseStudies = defineCollection({
     platformsTools: z.array(z.string()).default([]),
     outcomes: z.array(z.object({ metric: z.string(), label: z.string() })).default([]),
     relatedArticle: z.string().optional(),
+    ...socialFields,
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
@@ -51,6 +62,7 @@ const articles = defineCollection({
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     video: videoSchema,
+    ...socialFields,
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
@@ -75,6 +87,7 @@ const pages = defineCollection({
     title: z.string(),
     eyebrow: z.string().optional(),
     description: z.string().optional(),
+    ...socialFields,
   }),
 });
 

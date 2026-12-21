@@ -41,7 +41,19 @@ const schema = {
   ...(videoSchema ? { video: videoSchema } : {}),
 };
 ---
-<Base title={d.title} description={d.summary} type="article">
+<Base
+  title={d.title}
+  description={d.summary}
+  ogTitle={d.ogTitle}
+  ogDescription={d.ogDescription}
+  image={d.ogImage}
+  imageAlt={d.ogImageAlt}
+  type="article"
+  publishedTime={d.publishedDate.toISOString()}
+  modifiedTime={(d.updatedDate ?? d.publishedDate).toISOString()}
+  section={d.topic}
+  tags={d.disciplines}
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="section">
     <div class="wrap prose">

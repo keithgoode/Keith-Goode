@@ -10,6 +10,34 @@ const disciplines = {
   description: 'Shared taxonomy that links Articles and Case Studies.',
 };
 
+const socialFields = [
+  {
+    type: 'string' as const,
+    name: 'ogTitle',
+    label: 'Social share title override (OG / X)',
+    description: 'Optional. Leave blank to use the page title.',
+  },
+  {
+    type: 'string' as const,
+    name: 'ogDescription',
+    label: 'Social share description override (OG / X)',
+    description: 'Optional. Leave blank to use the meta description / summary.',
+    ui: { component: 'textarea' },
+  },
+  {
+    type: 'image' as const,
+    name: 'ogImage',
+    label: 'Social share image override (1200×630 recommended)',
+    description: 'Optional. Leave blank to use the default Keith L. Goode share card.',
+  },
+  {
+    type: 'string' as const,
+    name: 'ogImageAlt',
+    label: 'Social share image alt text',
+    description: 'Optional alt description for the custom share image.',
+  },
+];
+
 export default defineConfig({
   branch,
   clientId: process.env.TINA_CLIENT_ID || '',
@@ -30,6 +58,7 @@ export default defineConfig({
         fields: [
           { type: 'string', name: 'title', label: 'Page title', required: true },
           { type: 'string', name: 'description', label: 'Meta description', ui: { component: 'textarea' } },
+          ...socialFields,
           {
             type: 'object',
             name: 'hero',
@@ -122,6 +151,7 @@ export default defineConfig({
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
           { type: 'string', name: 'eyebrow', label: 'Eyebrow' },
           { type: 'string', name: 'description', label: 'Meta description', ui: { component: 'textarea' } },
+          ...socialFields,
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
         ],
       },
@@ -198,6 +228,7 @@ export default defineConfig({
             label: 'Related article slug (optional)',
             description: 'Filename without .md from content/articles/, e.g. seo-framework-strategy-meaningful-tasks',
           },
+          ...socialFields,
           { type: 'boolean', name: 'featured', label: 'Feature on home page' },
           { type: 'boolean', name: 'draft', label: 'Draft (hidden from site)' },
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
@@ -228,6 +259,7 @@ export default defineConfig({
               { type: 'string', name: 'caption', label: 'Optional caption below video' },
             ],
           },
+          ...socialFields,
           { type: 'boolean', name: 'featured', label: 'Feature on home page' },
           { type: 'boolean', name: 'draft', label: 'Draft (hidden from site)' },
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },

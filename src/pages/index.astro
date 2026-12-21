@@ -27,8 +27,21 @@ const articleLimit = home.writing?.articleCount ?? 3;
 const articles = (await getCollection('articles', (e) => !e.data.draft))
   .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
   .slice(0, articleLimit);
+const homeMeta = home as typeof home & {
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+};
 ---
-<Base title={home.title} description={home.description}>
+<Base
+  title={homeMeta.title}
+  description={homeMeta.description}
+  ogTitle={homeMeta.ogTitle}
+  ogDescription={homeMeta.ogDescription}
+  image={homeMeta.ogImage}
+  imageAlt={homeMeta.ogImageAlt}
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
 
   <!-- Hero -->
