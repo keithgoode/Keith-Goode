@@ -1,15 +1,339 @@
 ---
+/**
+ * src/pages/404.astro — "You've wandered off the floor plan" page for keithgoode.com.
+ * Astro builds this to /404.html; HostGator's .htaccess serves it via ErrorDocument 404 /404.html.
+ * Rooms on the plan and the cards below stay in sync with the live IA.
+ */
 import Base from '../layouts/Base.astro';
+
+const routes = [
+  { href: '/articles/', title: 'Articles', blurb: 'Thinking on search, AI visibility and digital strategy.' },
+  { href: '/case-studies/', title: 'Case Studies', blurb: 'How the work played out, organized by industry.' },
+  { href: '/about/experience/', title: 'Experience', blurb: 'Two decades of enterprise SEO and product leadership.' },
+  { href: '/about/speaking-and-education/', title: 'Speaking & Education', blurb: 'Talks, podcasts, workshops and video interviews.' },
+];
 ---
-<Base title="Page not found" noindex>
-  <section class="section">
-    <div class="wrap prose">
-      <p class="eyebrow">404</p>
-      <h1>That page has moved or no longer exists.</h1>
-      <p>
-        <a href="/">Return home</a>, or browse <a href="/articles/">articles</a>,{' '}
-        <a href="/case-studies/">case studies</a>, and <a href="/about/">about Keith</a>.
+<Base title="Page not found" description="This page could not be found on keithgoode.com." noindex>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="kg-plan-mark" viewBox="440 230 1050 1450">
+      <g fill="currentColor">
+        <path d="M475 249 919 413 919 626 698 545 698 1314 475 1547Z" />
+        <path d="M1457 249 1013 413 1013 626 1234 545 1234 1314 1457 1547Z" />
+        <path d="M747 635 871 701 871 1343 603 1654 463 1654 747 1343Z" />
+        <path d="M1185 635 1061 701 1061 1343 1329 1654 1469 1654 1185 1343Z" />
+        <path d="M893 1373 913 1373 819 1654 690 1654Z" />
+        <path d="M935 1373 957 1373 947 1654 865 1654Z" />
+        <path d="M979 1373 1001 1373 1070 1654 988 1654Z" />
+        <path d="M1023 1373 1044 1373 1245 1654 1117 1654Z" />
+      </g>
+    </symbol>
+  </svg>
+
+  <section class="fp-hero">
+    <div class="fp-copy">
+      <p class="fp-status"><b>404</b> · Page not found</p>
+      <h1>You’ve wandered off the floor plan.</h1>
+      <p class="fp-lede">
+        This site was recently redesigned, and a few rooms moved. The page you’re looking for has a new address or didn’t make the move. Every section is on the plan, so pick a door below.
       </p>
+      <div class="fp-actions">
+        <a class="fp-btn" href="/">Back to the homepage</a>
+        <a class="fp-btn fp-btn--ghost" href="/contact/">Report a broken link</a>
+      </div>
+    </div>
+
+    <div class="fp-scene">
+      <svg viewBox="0 0 660 520" role="img" aria-labelledby="plt">
+        <title id="plt">Floor plan of the site with a you-are-here pin in an unbuilt room outside it</title>
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#3A88A8" stroke-opacity=".3" />
+          </pattern>
+          <pattern id="grid5" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M100 0H0V100" fill="none" stroke="#3A88A8" stroke-opacity=".45" />
+          </pattern>
+        </defs>
+        <rect x="-400" y="-400" width="1460" height="1320" fill="url(#grid)" />
+        <rect x="-400" y="-400" width="1460" height="1320" fill="url(#grid5)" />
+
+        <!-- rooms (all verified live routes) -->
+        <g class="rooms">
+          <a href="/articles/"><rect x="62" y="62" width="186" height="156" /><text x="155" y="146">Articles</text></a>
+          <a href="/case-studies/"><rect x="252" y="62" width="186" height="156" /><text x="345" y="146">Case Studies</text></a>
+          <a href="/about/"><rect x="62" y="222" width="106" height="176" /><text x="115" y="316">About</text></a>
+          <a href="/about/experience/"><rect x="172" y="222" width="136" height="176" /><text x="240" y="316" class="sm">Experience</text></a>
+          <a href="/about/speaking-and-education/"><rect x="312" y="222" width="126" height="86" /><text x="375" y="271" class="sm">Speaking</text></a>
+          <a href="/contact/"><rect x="312" y="312" width="126" height="86" /><text x="375" y="361" class="sm">Let's Talk</text></a>
+        </g>
+
+        <!-- walls -->
+        <g fill="none" stroke="#F2F4F2" stroke-width="5" stroke-linecap="square">
+          <path d="M200 400H60V60H440V400H260" />
+          <path d="M60 220H130M170 220H330M370 220H440" />
+          <path d="M250 60V120M250 160V220" />
+          <path d="M170 220V290M170 330V400" />
+          <path d="M310 220V250M310 290V350M310 390V400" />
+          <path d="M310 310H440" />
+        </g>
+
+        <!-- door swings -->
+        <g fill="none" stroke="#7DB8D0" stroke-width="1.5">
+          <path d="M130 220A40 40 0 0 0 170 220M130 220V180" />
+          <path d="M330 220A40 40 0 0 0 370 220M330 220V180" />
+          <path d="M250 120A40 40 0 0 1 250 160M250 120H290" />
+          <path d="M170 290A40 40 0 0 1 170 330M170 290H210" />
+          <path d="M310 250A40 40 0 0 1 310 290M310 250H350" />
+          <path d="M310 350A40 40 0 0 1 310 390M310 350H350" />
+        </g>
+
+        <a href="/" class="entry"><text x="230" y="426">Entrance · Home</text></a>
+        <path d="M230 408V398" stroke="#7DB8D0" stroke-width="1.5" />
+
+        <!-- dimension line -->
+        <g stroke="#7DB8D0" stroke-width="1"><path d="M60 40H440M60 32V48M440 32V48" /></g>
+        <text x="250" y="26" class="dim">keithgoode.com</text>
+
+        <!-- the missing room -->
+        <path d="M480 130H620V310H480Z" fill="#3A88A8" fill-opacity=".12" stroke="#7DB8D0" stroke-width="2" stroke-dasharray="8 8" />
+        <text x="550" y="336" class="note">Room 404 · not built</text>
+        <circle class="pulse" cx="550" cy="252" r="14" fill="#3A88A8" />
+        <g class="pin">
+          <ellipse cx="550" cy="254" rx="10" ry="4" fill="#0E2A38" opacity=".5" />
+          <path d="M550 252c-18-22-26-34-26-46a26 26 0 0 1 52 0c0 12-8 24-26 46Z" fill="#F2F4F2" />
+          <path d="M550 252c-4-5-7-9-9-12 10-10 17-22 17-34a26 26 0 0 0-8-19 26 26 0 0 1 26 19c0 12-8 24-26 46Z" fill="#D9DDDE" />
+          <circle cx="550" cy="206" r="9" fill="#174A63" />
+          <text x="550" y="166" class="you">You are here</text>
+        </g>
+
+        <!-- title block -->
+        <g class="tb">
+          <rect x="470" y="400" width="160" height="90" fill="none" stroke="#F2F4F2" stroke-width="1.5" />
+          <path d="M470 430H630M470 460H630" stroke="#F2F4F2" stroke-opacity=".6" />
+          <svg x="478" y="406" width="14" height="19" viewBox="0 0 30 41">
+            <use href="#kg-plan-mark" width="30" height="41" style="color:#F2F4F2" />
+          </svg>
+          <text x="498" y="421">Site plan</text>
+          <text x="478" y="450">Revision: redesign</text>
+          <text x="478" y="480">Sheet 404 of 404</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="fp-routes" aria-labelledby="rt">
+    <div class="wrap">
+      <h2 id="rt">Popular rooms</h2>
+      <div class="fp-grid">
+        {routes.map((r) => (
+          <a href={r.href}>
+            <strong>{r.title}</strong>
+            <span>{r.blurb}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .fp-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    min-height: min(78vh, 720px);
+    padding-left: max(5vw, 1rem);
+  }
+  .fp-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    padding-right: clamp(1rem, 4vw, 4rem);
+    max-width: 600px;
+    justify-self: end;
+    width: 100%;
+  }
+  .fp-status {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: 0 0 0.85rem;
+  }
+  .fp-status b {
+    color: var(--accent-text);
+  }
+  .fp-copy h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.25rem);
+    line-height: 1.08;
+    margin: 0 0 1.25rem;
+  }
+  .fp-lede {
+    margin: 0 0 1.75rem;
+    max-width: 34em;
+  }
+  .fp-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .fp-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 1.35rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    border: 1px solid var(--btn-bg);
+    border-radius: 0;
+  }
+  .fp-btn:hover {
+    background: var(--btn-hover-bg);
+    border-color: var(--btn-hover-bg);
+    color: var(--btn-fg);
+  }
+  .fp-btn--ghost {
+    background: transparent;
+    color: var(--link);
+    border-color: var(--border-strong);
+  }
+  .fp-btn--ghost:hover {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: var(--btn-fg);
+  }
+
+  .fp-scene {
+    background: var(--deep-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    overflow: hidden;
+  }
+  .fp-scene > svg {
+    width: 100%;
+    height: auto;
+    max-height: 640px;
+    display: block;
+    overflow: visible;
+  }
+  .rooms rect {
+    fill: #F2F4F2;
+    fill-opacity: 0;
+    transition: fill-opacity 0.2s;
+  }
+  .rooms a:hover rect,
+  .rooms a:focus-visible rect {
+    fill-opacity: 0.14;
+  }
+  .rooms a:focus-visible {
+    outline: none;
+  }
+  .rooms a:focus-visible rect {
+    stroke: #7DB8D0;
+    stroke-width: 3;
+  }
+  .rooms text,
+  .entry text {
+    font: 600 18px var(--font-body);
+    fill: #F2F4F2;
+    text-anchor: middle;
+  }
+  .rooms text.sm {
+    font-size: 16px;
+  }
+  .rooms a:hover text,
+  .entry:hover text {
+    text-decoration: underline;
+  }
+  .entry text {
+    font-size: 15px;
+    fill: #7DB8D0;
+  }
+  .dim,
+  .note,
+  .tb text {
+    font: 13px Consolas, 'Courier New', monospace;
+    fill: #7DB8D0;
+    text-anchor: middle;
+  }
+  .tb text {
+    fill: #F2F4F2;
+    text-anchor: start;
+    font-size: 12.5px;
+  }
+  .you {
+    font: 700 16px var(--font-body);
+    fill: #F2F4F2;
+    text-anchor: middle;
+  }
+
+  .fp-routes {
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+  .fp-routes h2 {
+    font-size: 1.5rem;
+    margin: 0 0 1.4rem;
+  }
+  .fp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .fp-grid a {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    border-top: 2px solid var(--rule);
+    padding-top: 1rem;
+  }
+  .fp-grid a:hover {
+    border-top-color: var(--illuminated-blue);
+  }
+  .fp-grid strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--link);
+    margin-bottom: 0.35rem;
+  }
+  .fp-grid span {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  /* Calm motion per brand guidance */
+  .pin { animation: bob 3.2s ease-in-out infinite; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pin, .pulse { animation: none; }
+    .rooms rect { transition: none; }
+  }
+
+  @media (max-width: 900px) {
+    .fp-hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: 0;
+    }
+    .fp-copy {
+      justify-self: stretch;
+      max-width: none;
+      padding: 2.5rem var(--space) 2.25rem;
+    }
+    .fp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .fp-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

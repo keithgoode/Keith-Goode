@@ -9,8 +9,9 @@
     { "from": "/event/", "to": "/about/speaking-and-education/" },
     { "from": "/publications/", "to": "/about/publications-and-inventions/" },
     { "from": "/blog-and-news/", "to": "/articles/" },
+    { "from": "/category/events/", "to": "/about/speaking-and-education/" },
 
-    { "from": "/2018/12/31/a-new-site-for-2019/", "to": "/" },
+    { "from": "/2018/12/31/a-new-site-for-2019/", "to": "/articles/" },
     { "from": "/2019/01/01/main-stage-speaker-at-pubcon-florida/", "to": "/about/speaking-and-education/" },
     { "from": "/2019/01/02/judging-for-the-interactive-marketing-awards-2019/", "to": "/about/speaking-and-education/" },
     { "from": "/2019/09/19/fall-conferences-and-appearances-for-2019/", "to": "/about/speaking-and-education/" },
@@ -25,13 +26,20 @@
     { "from": "/event/2019-us-search-awards/", "to": "/about/speaking-and-education/" },
     { "from": "/event/hima-luncheon-series-2019/", "to": "/about/speaking-and-education/" },
     { "from": "/event/pubcon-pro-2019-las-vegas/", "to": "/about/speaking-and-education/" },
-    { "from": "/event/seo-fireside-chat-mccombs-school-of-business-mba-program/", "to": "/about/speaking-and-education/" }
+    { "from": "/event/seo-fireside-chat-mccombs-school-of-business-mba-program/", "to": "/about/speaking-and-education/" },
+
+    { "from": "/sitemap_index.xml", "to": "/sitemap-index.xml" },
+    { "from": "/wp-sitemap.xml", "to": "/sitemap-index.xml" },
+    { "from": "/sitemap.xml", "to": "/sitemap-index.xml" }
   ],
   "patterns": [
+    { "from": "^/calendar/.*$", "to": "/about/speaking-and-education/" },
     { "from": "^/event/.*$", "to": "/about/speaking-and-education/" },
     { "from": "^/category/.*$", "to": "/articles/" },
     { "from": "^/tag/.*$", "to": "/articles/" },
     { "from": "^/author/.*$", "to": "/about/" },
-    { "from": "^/20[0-9]{2}/[0-9]{2}/?$", "to": "/articles/" }
+    { "from": "^/20[0-9]{2}/[0-9]{2}/[0-9]{2}/.*$", "to": "/articles/" },
+    { "from": "^/20[0-9]{2}/([0-9]{2}/)?$", "to": "/articles/" },
+    { "from": "^/feed/?$", "to": "/articles/" }
   ]
 }
