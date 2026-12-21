@@ -109,6 +109,6 @@ writeFileSync(
   'public/robots.txt',
   isStaging
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${site}/sitemap-index.xml\n`
+    : `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${site}/sitemap-index.xml\n# llms.txt: ${site}/llms.txt\n`
 );
 console.log(`robots.txt written for ${isStaging ? 'staging' : 'production'} (${site})`);
