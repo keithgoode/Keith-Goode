@@ -16,7 +16,33 @@ const isCurrent = (href: string, exact?: boolean) =>
       <img src="/images/kg-symbol-dark.png" alt="" width="32" height="44" />
       <span class="wordmark">Keith L. Goode</span>
     </a>
-    <nav aria-label="Primary">
+
+    <div class="mobile-controls">
+      <a
+        class="nav-cta nav-cta--mobile"
+        href="/contact/"
+        aria-current={path.startsWith('/contact/') ? 'page' : undefined}
+      >
+        Let's Talk
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <svg class="menu-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path class="bar-top" d="M2 5h16" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          <path class="bar-mid" d="M2 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          <path class="bar-bot" d="M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <span class="menu-label" data-menu-label>Menu</span>
+      </button>
+    </div>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary" data-primary-nav>
       <ul>
         {nav.map((n) => (
           <li>
@@ -25,7 +51,7 @@ const isCurrent = (href: string, exact?: boolean) =>
             </a>
           </li>
         ))}
-        <li>
+        <li class="desktop-cta">
           <a
             class="nav-cta"
             href="/contact/"
@@ -34,7 +60,7 @@ const isCurrent = (href: string, exact?: boolean) =>
             Let's Talk
           </a>
         </li>
-        <li>
+        <li class="theme-item">
           <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
             Dark mode
           </button>
@@ -43,39 +69,107 @@ const isCurrent = (href: string, exact?: boolean) =>
     </nav>
   </div>
 </header>
+
 <script>
   // Light/dark toggle. No choice saved = follow the system setting (handled in CSS).
   const root = document.documentElement;
-  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const current = () => root.dataset.theme ?? (mq.matches ? 'dark' : 'light');
-  function paint() {
-    if (!btn) return;
-    const dark = current() === 'dark';
-    btn.textContent = dark ? 'Light mode' : 'Dark mode';
-    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const currentTheme = () => root.dataset.theme ?? (mqDark.matches ? 'dark' : 'light');
+  function paintTheme() {
+    if (!themeBtn) return;
+    const dark = currentTheme() === 'dark';
+    themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
-  btn?.addEventListener('click', () => {
-    const next = current() === 'dark' ? 'light' : 'dark';
+  themeBtn?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('kg-theme', next); } catch {}
-    paint();
+    paintTheme();
   });
-  mq.addEventListener('change', paint);
-  paint();
+  mqDark.addEventListener('change', paintTheme);
+  paintTheme();
+
+  // Accessible mobile hamburger menu
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menuLabel = document.querySelector<HTMLElement>('[data-menu-label]');
+  const navEl = document.querySelector<HTMLElement>('[data-primary-nav]');
+  const mqDesktop = window.matchMedia('(min-width: 781px)');
+
+  function setMenuOpen(open: boolean) {
+    if (!menuBtn || !navEl) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+    navEl.dataset.open = String(open);
+  }
+
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuBtn.focus();
+    }
+  });
+
+  mqDesktop.addEventListener('change', (e) => {
+    if (e.matches) setMenuOpen(false);
+  });
 </script>
+
 <style>
   .site-header { background: var(--obsidian); border-bottom: 1px solid var(--graphite); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.25rem; }
-  .lockup { display: inline-flex; align-items: center; gap: 1rem; text-decoration: none; }
-  .lockup img { display: block; width: 32px; height: 44px; }
-  .wordmark { font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--mineral-white); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.15rem;
+  }
+  .lockup { display: inline-flex; align-items: center; gap: 0.9rem; text-decoration: none; }
+  .lockup img { display: block; width: 32px; height: 44px; flex-shrink: 0; }
+  .wordmark { font-family: var(--font-heading); font-weight: 700; font-size: 1.45rem; line-height: 1.1; color: var(--mineral-white); }
+
+  .mobile-controls { display: none; align-items: center; gap: 0.65rem; }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--mineral-white);
+    background: transparent;
+    border: 1px solid var(--mid-gray);
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .menu-toggle:hover { border-color: var(--mineral-white); }
+  .menu-icon { display: block; flex-shrink: 0; }
+
   ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-  nav a:not(.nav-cta) { color: var(--light-gray); text-decoration: none; font-size: 1rem; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+  nav a:not(.nav-cta) {
+    color: var(--light-gray);
+    text-decoration: none;
+    font-size: 1rem;
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+  }
   nav a:not(.nav-cta):hover { color: var(--mineral-white); border-bottom-color: var(--illuminated-blue); }
   nav a:not(.nav-cta)[aria-current='page'] { color: var(--mineral-white); border-bottom-color: var(--illuminated-blue); }
+
   .nav-cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 0.875rem;
@@ -84,8 +178,9 @@ const isCurrent = (href: string, exact?: boolean) =>
     color: var(--obsidian);
     background: var(--mineral-white);
     border: 1px solid var(--mineral-white);
-    padding: 0.35rem 0.9rem;
+    padding: 0.4rem 0.9rem;
     border-radius: 0;
+    white-space: nowrap;
   }
   .nav-cta:hover,
   .nav-cta[aria-current='page'] {
@@ -94,12 +189,64 @@ const isCurrent = (href: string, exact?: boolean) =>
     color: var(--obsidian);
   }
   .theme-toggle {
-    font: inherit; font-size: 0.875rem; color: var(--mineral-white); background: transparent;
-    border: 1px solid var(--mid-gray); padding: 0.3rem 0.75rem; cursor: pointer; border-radius: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--mineral-white);
+    background: transparent;
+    border: 1px solid var(--mid-gray);
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    border-radius: 0;
   }
   .theme-toggle:hover { border-color: var(--mineral-white); }
-  @media (max-width: 600px) {
-    ul { gap: 0.5rem 1rem; }
-    nav a:not(.nav-cta) { font-size: 0.92rem; }
+
+  @media (max-width: 780px) {
+    .bar { gap: 0.75rem; padding-block: 0.85rem; }
+    .wordmark { font-size: 1.2rem; }
+    .lockup img { width: 26px; height: 36px; }
+    .mobile-controls { display: inline-flex; }
+    .nav-cta--mobile { min-height: 44px; padding: 0.45rem 0.8rem; font-size: 0.82rem; }
+    .desktop-cta { display: none; }
+
+    .primary-nav {
+      display: none;
+      width: 100%;
+      border-top: 1px solid var(--graphite);
+      padding-top: 0.5rem;
+    }
+    .primary-nav[data-open='true'] { display: block; }
+    .primary-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .primary-nav li { border-bottom: 1px solid var(--graphite); }
+    .primary-nav li:last-child { border-bottom: 0; }
+    .primary-nav a:not(.nav-cta) {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 0;
+      border-left: 3px solid transparent;
+    }
+    .primary-nav a:not(.nav-cta)[aria-current='page'],
+    .primary-nav a:not(.nav-cta):hover {
+      border-left-color: var(--illuminated-blue);
+      background: var(--graphite);
+    }
+    .theme-item { padding: 0.75rem 0 0.25rem; }
+    .theme-toggle {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .wordmark { font-size: 1.05rem; }
+    .lockup { gap: 0.55rem; }
+    .menu-label { display: none; }
   }
 </style>
