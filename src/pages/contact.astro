@@ -5,6 +5,8 @@ import { getEntry, render } from 'astro:content';
 const entry = await getEntry('pages', 'contact');
 if (!entry) throw new Error('Missing page: contact');
 const { Content } = await render(entry);
+
+const formEndpoint = 'https://formspree.io/f/xvkrvzpp';
 ---
 <Base
   title={entry.data.title}
@@ -22,17 +24,17 @@ const { Content } = await render(entry);
 
       <form
         class="contact-form"
-        action="/api/contact.php"
-        method="post"
+        action={formEndpoint}
+        method="POST"
         novalidate
         data-contact-form
       >
-        <!-- Honeypot field for bot filtering (hidden from humans and screen readers) -->
+        <!-- Formspree built-in honeypot field (hidden from humans and screen readers) -->
         <div class="hp-field" aria-hidden="true">
-          <label for="website">Website</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          <label for="gotcha">Leave this field empty</label>
+          <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <input type="hidden" name="renderedAt" value="" data-rendered-at />
+        <input type="hidden" name="_subject" value="New Let's Talk inquiry from keithgoode.com" data-subject-input />
 
         <div class="field">
           <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -71,12 +73,12 @@ const { Content } = await render(entry);
 
         <div class="field">
           <div class="label-row">
-            <label for="topic">What would you like to talk about? <span class="req" aria-hidden="true">*</span></label>
+            <label for="message">What would you like to talk about? <span class="req" aria-hidden="true">*</span></label>
             <span class="char-count" data-char-count aria-live="polite">0 / 250</span>
           </div>
           <textarea
-            id="topic"
-            name="topic"
+            id="message"
+            name="message"
             rows="4"
             required
             maxlength="250"
@@ -96,15 +98,13 @@ const { Content } = await render(entry);
 
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  const renderedInput = document.querySelector<HTMLInputElement>('[data-rendered-at]');
+  const subjectInput = document.querySelector<HTMLInputElement>('[data-subject-input]');
   const topicInput = document.querySelector<HTMLTextAreaElement>('[data-topic-input]');
   const charCount = document.querySelector<HTMLElement>('[data-char-count]');
   const submitBtn = document.querySelector<HTMLButtonElement>('[data-submit-btn]');
   const statusEl = document.querySelector<HTMLElement>('[data-form-status]');
 
-  if (renderedInput) {
-    renderedInput.value = String(Date.now());
-  }
+  let renderedAt = Date.now();
 
   function updateCount() {
     if (!topicInput || !charCount) return;
@@ -128,11 +128,23 @@ const { Content } = await render(entry);
 
     const data = new FormData(form);
     const name = String(data.get('name') ?? '').trim();
-    const company = String(data.get('company') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
-    const topic = String(data.get('topic') ?? '').trim();
-    const website = String(data.get('website') ?? '').trim();
-    const renderedAt = Number(data.get('renderedAt') ?? 0);
+    const message = String(data.get('message') ?? '').trim();
+    const gotcha = String(data.get('_gotcha') ?? '').trim();
+
+    // Silent discard if honeypot was filled by a bot
+    if (gotcha) {
+      form.reset();
+      updateCount();
+      setStatus('Thank you. Your message has been sent.', 'success');
+      return;
+    }
+
+    // Time-trap check (< 3 seconds since load)
+    if (Date.now() - renderedAt < 3000) {
+      setStatus('Please take a moment to review your message before submitting.', 'error');
+      return;
+    }
 
     if (!name) {
       setStatus('Please enter your name.', 'error');
@@ -144,15 +156,21 @@ const { Content } = await render(entry);
       form.querySelector<HTMLInputElement>('#email')?.focus();
       return;
     }
-    if (!topic) {
+    if (!message) {
       setStatus('Please share a brief note about what you would like to talk about.', 'error');
       topicInput?.focus();
       return;
     }
-    if (topic.length > 250) {
+    if (message.length > 250) {
       setStatus('Your message must be 250 characters or fewer.', 'error');
       topicInput?.focus();
       return;
+    }
+
+    if (subjectInput) {
+      const prefix = location.hostname.startsWith('staging.') ? '[Staging] ' : '';
+      subjectInput.value = `${prefix}New Let's Talk inquiry from ${name}`;
+      data.set('_subject', subjectInput.value);
     }
 
     if (submitBtn) {
@@ -164,23 +182,26 @@ const { Content } = await render(entry);
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, company, email, topic, website, renderedAt }),
+        headers: { Accept: 'application/json' },
+        body: data,
       });
       const payload = await res.json().catch(() => null);
-      if (res.ok && payload?.ok) {
+      if (res.ok) {
         form.reset();
         updateCount();
-        if (renderedInput) renderedInput.value = String(Date.now());
-        setStatus(payload.message || 'Thank you. Your message has been sent.', 'success');
+        renderedAt = Date.now();
+        setStatus('Thank you. Your message has been sent.', 'success');
       } else {
+        const errMsg = Array.isArray(payload?.errors)
+          ? payload.errors.map((e: { message?: string }) => e.message).filter(Boolean).join(' ')
+          : null;
         setStatus(
-          payload?.message || 'Unable to send your message right now. Please try again shortly.',
+          errMsg || 'Unable to send your message right now. Please try again shortly.',
           'error'
         );
       }
     } catch {
-      setStatus('Unable to reach the server right now. Please try again shortly.', 'error');
+      setStatus('Unable to reach the form service right now. Please try again shortly.', 'error');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
