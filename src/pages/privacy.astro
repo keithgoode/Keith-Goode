@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+
+const entry = await getEntry('pages', 'privacy');
+if (!entry) throw new Error('Missing page: privacy');
+const { Content } = await render(entry);
+---
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  ogTitle={entry.data.ogTitle}
+  ogDescription={entry.data.ogDescription}
+  image={entry.data.ogImage}
+  imageAlt={entry.data.ogImageAlt}
+>
+  <section class="section">
+    <div class="wrap prose">
+      {entry.data.eyebrow && <p class="eyebrow">{entry.data.eyebrow}</p>}
+      <h1>{entry.data.title}</h1>
+      <Content />
+      <p class="pref-action">
+        <button type="button" class="btn pref-btn" data-open-consent>Update cookie preferences</button>
+      </p>
+    </div>
+  </section>
+</Base>
+<style>
+  .pref-action { margin-top: 2rem; }
+  .pref-btn { border: 0; border-radius: 0; cursor: pointer; }
+</style>
