@@ -1,22 +1,37 @@
 ---
-title: "Beyond Branded Search"
-organizationPlatform: "Stripe Treasury · Independent Strategy Proposal"
-industry: "FinTech"
-disciplines: ["Technical SEO", "AI Discoverability", "Content Strategy", "Product Management"]
-summary: "Developing a six-month SEO and AI search content strategy for Stripe Treasury to reach US and UK startup founders beyond branded search."
-publicSummary: "An independent six-month SEO and AI discoverability strategy for Stripe Treasury — examining why 99.5% of estimated US traffic was branded, how startup buying roles evolve from pre-seed to pre-IPO, and how to build a nonbranded content and measurement roadmap without redoing existing brand pages."
-orgType: "Enterprise FinTech (Independent Proposal)"
-scale: "US & UK Markets · 12-Piece 6-Month Roadmap"
-role: "Enterprise SEO & AI Search Strategist"
-stakeholders: "Product, Brand, Design, Engineering, Compliance, Analytics"
-platformsTools: ["Semrush", "Waikay", "ChatGPT", "Perplexity", "Claude", "Gemini", "Sonar"]
+title: Beyond Branded Search
+organizationPlatform: Stripe Treasury · Independent Strategy Proposal
+industry: FinTech
+disciplines:
+  - Technical SEO
+  - AI Discoverability
+  - Content Strategy
+  - Product Management
+summary: Developing a six-month SEO and AI search content strategy for Stripe Treasury to reach US and UK startup founders beyond branded search.
+publicSummary: 'An independent six-month SEO and AI discoverability strategy for Stripe Treasury — examining why 99.5% of estimated US traffic was branded, how startup buying roles evolve from pre-seed to pre-IPO, and how to build a nonbranded content and measurement roadmap without redoing existing brand pages.'
+orgType: Enterprise FinTech (Independent Proposal)
+scale: US & UK Markets · 12-Piece 6-Month Roadmap
+role: Enterprise SEO & AI Search Strategist
+stakeholders: 'Product, Brand, Design, Engineering, Compliance, Analytics'
+platformsTools:
+  - Semrush
+  - Waikay
+  - ChatGPT
+  - Perplexity
+  - Claude
+  - Gemini
+  - Sonar
 outcomes:
-  - { metric: "99.5%", label: "Estimated US branded traffic share identified" }
-  - { metric: "12 pieces", label: "Phased 6-month US & UK content roadmap" }
-  - { metric: "2 markets", label: "US & UK organic and AI visibility strategy" }
+  - metric: 99.5%
+    label: Estimated US branded traffic share identified
+  - metric: 12 pieces
+    label: Phased 6-month US & UK content roadmap
+  - metric: 2 markets
+    label: US & UK organic and AI visibility strategy
 featured: true
 draft: false
 ---
+
 *Developing a Six-Month SEO and AI Search Content Strategy for Stripe Treasury*
 
 One of the more difficult things I’ve had to do as an enterprise SEO is convince people who receive millions of visits from organic search every month that they ought to invest in organic search.
@@ -41,7 +56,7 @@ I’ve become considerably more sympathetic to that person over the course of my
 
 That question was on my mind as I developed a six-month content strategy for Stripe Treasury.
 
-> **About this case study**  
+> **About this case study**\
 > I developed this proposal in November 2026 as an independent interview exercise. I had access to public pages, third-party research tools and search results. I had no access to Stripe’s internal analytics, customer data or approval process. The organizational experiences above are my own. The roadmap and measurement plan describe what I proposed. I didn’t implement the strategy or measure results for Stripe.
 
 ## Who, exactly, is making the decision?
@@ -60,13 +75,13 @@ For that matter, the CFO may have the authority to make the decision. If I limit
 
 I used the stage of the business as a starting point for thinking through who might be involved. Here’s one way that could play out at a venture-backed startup.
 
-| Business stage | Who might research, recommend or decide? | What might prompt a search? |
-|---|---|---|
-| Pre-seed | Founder or cofounder | Opening the company’s first account |
-| Seed | Founder, operations lead or outside accountant | Tracking cash flow and connecting accounting software |
-| Series A | Finance lead, controller or CTO | Automating reconciliation as payment volume grows |
-| Series B–C | Finance, treasury and engineering teams | Paying suppliers and managing balances in multiple currencies |
-| Pre-IPO | CFO, treasury, procurement and legal teams | Reviewing financial controls and consolidating providers |
+| Business stage | Who might research, recommend or decide?       | What might prompt a search?                                   |
+| -------------- | ---------------------------------------------- | ------------------------------------------------------------- |
+| Pre-seed       | Founder or cofounder                           | Opening the company’s first account                           |
+| Seed           | Founder, operations lead or outside accountant | Tracking cash flow and connecting accounting software         |
+| Series A       | Finance lead, controller or CTO                | Automating reconciliation as payment volume grows             |
+| Series B–C     | Finance, treasury and engineering teams        | Paying suppliers and managing balances in multiple currencies |
+| Pre-IPO        | CFO, treasury, procurement and legal teams     | Reviewing financial controls and consolidating providers      |
 
 I wouldn’t presume to know a company’s org chart from its last funding announcement. And a Series C company opening its first overseas office may be just as early in its research into international payments as a newly incorporated business.
 
@@ -84,14 +99,14 @@ What I wanted to know was whether Stripe would come up for consideration without
 
 ## What was left when I removed the brand?
 
-I pulled the Semrush organic positions reports for the [US Treasury page](https://stripe.com/treasury) and its [UK counterpart](https://stripe.com/gb/treasury). Here’s how the estimated monthly traffic broke down when I grouped the queries by the presence of the word “Stripe.”
+I pulled the [Semrush ](https://www.semrush.com/)organic positions reports for the [US Treasury page](https://stripe.com/treasury) and its [UK counterpart](https://stripe.com/gb/treasury). Here’s how the estimated monthly traffic broke down when I grouped the queries by the presence of the word “Stripe.”
 
-| November 2026 snapshot | US | UK |
-|---|---:|---:|
-| Estimated monthly organic visits | 932 | 102 |
-| Visits from queries containing “Stripe” | 831 | 93 |
-| Share containing “Stripe” | 89.2% | 91.2% |
-| Remaining estimated visits | 101 | 9 |
+| November 2026 snapshot                  |    US |    UK |
+| --------------------------------------- | ----: | ----: |
+| Estimated monthly organic visits        |   932 |   102 |
+| Visits from queries containing “Stripe” |   831 |    93 |
+| Share containing “Stripe”               | 89.2% | 91.2% |
+| Remaining estimated visits              |   101 |     9 |
 
 At first glance, the US page appeared to have a modest advantage in nonbranded discovery. Then I sorted those remaining queries by estimated traffic.
 
@@ -113,11 +128,11 @@ So I went looking for Stripe across the search results, wherever on the site Goo
 
 On November 2, I checked three Google searches with personalization turned off. Here’s a selection of what I found on the first page.
 
-| Search | Examples from the first page |
-|---|---|
-| best startup bank account for founders | Reddit, NerdWallet, Mercury, Rho, J.P. Morgan |
-| business account for startups uk | NatWest, HSBC, Wise, Starling, MoneySavingExpert |
-| multi-currency business account for startup founders | Starling, Wise, WorldFirst, Airwallex, Payset |
+| Search                                               | Examples from the first page                     |
+| ---------------------------------------------------- | ------------------------------------------------ |
+| best startup bank account for founders               | Reddit, NerdWallet, Mercury, Rho, J.P. Morgan    |
+| business account for startups uk                     | NatWest, HSBC, Wise, Starling, MoneySavingExpert |
+| multi-currency business account for startup founders | Starling, Wise, WorldFirst, Airwallex, Payset    |
 
 Stripe didn’t appear on the first page in any of the three checks.
 
@@ -131,8 +146,8 @@ I wanted Stripe to have a chance to participate in that conversation.
 
 The following day, I tested two questions in both ChatGPT and Perplexity.
 
-- “What is the best bank account for a startup founder?”
-- “What is the best business account for a UK startup?”
+* “What is the best bank account for a startup founder?”
+* “What is the best business account for a UK startup?”
 
 Across those four answers, Stripe never came up. Mercury, Relay and Brex appeared in both US answers. In a separate set of five runs that explicitly named Stripe, all five answers mentioned the company.
 
@@ -142,8 +157,8 @@ In a separate review of responses about the US and UK Treasury URLs, I looked at
 
 Consider the difference between these two questions.
 
-- Can I use Stripe to manage my company’s money?
-- Can I use Stripe to offer financial accounts to my customers?
+* Can I use Stripe to manage my company’s money?
+* Can I use Stripe to offer financial accounts to my customers?
 
 The same founder might eventually ask both. I’d be very surprised if the same answer satisfied them.
 
@@ -155,13 +170,13 @@ The nine logged runs were an exploratory check. Four discovery answers represent
 
 At this point, I had enough material to put together a fairly impressive list of keywords. I also had a very good example of why I wouldn’t hand that list to a writer and ask them to start at the top.
 
-| US query | Estimated monthly searches | Semrush keyword difficulty |
-|---|---:|---:|
-| best business checking account | 8,100 | 69 |
-| LLC business bank account | 2,400 | 22 |
-| startup banking | 590 | 44 |
-| automated reconciliation | 390 | 21 |
-| startup financial planning | 110 | 47 |
+| US query                       | Estimated monthly searches | Semrush keyword difficulty |
+| ------------------------------ | -------------------------: | -------------------------: |
+| best business checking account |                      8,100 |                         69 |
+| LLC business bank account      |                      2,400 |                         22 |
+| startup banking                |                        590 |                         44 |
+| automated reconciliation       |                        390 |                         21 |
+| startup financial planning     |                        110 |                         47 |
 
 Even after discounting search volume for keyword difficulty, “best business checking account” scored highest among these terms in my workbook. I deferred the broader comparison piece until month five.
 
@@ -191,13 +206,13 @@ Of the eight audience segments in my content map, two could easily meet over tha
 
 The centerpiece of the proposal was a guide called *The Startup Financial Journey: Building Your Financial Stack from Launch to Scale*. I envisioned it as a resource founders could enter at whichever point reflected their current circumstances.
 
-| What’s happening at the company? | What does the reader need help deciding? | Where would I send them next? |
-|---|---|---|
-| The founders have incorporated | Which account meets our needs and are we eligible? | US or UK account selection guide |
-| The first funding round has closed | What financial processes should we establish now? | Guide to financial operations after funding |
-| Payment volume is growing | What can we automate? | Reconciliation walkthrough and integration documentation |
-| The company is expanding overseas | How will we receive, hold and pay out different currencies? | International payments and multicurrency use cases |
-| Engineering is evaluating providers | How would this work with our existing systems? | Technical evaluation guide and API tutorial |
+| What’s happening at the company?    | What does the reader need help deciding?                    | Where would I send them next?                            |
+| ----------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------- |
+| The founders have incorporated      | Which account meets our needs and are we eligible?          | US or UK account selection guide                         |
+| The first funding round has closed  | What financial processes should we establish now?           | Guide to financial operations after funding              |
+| Payment volume is growing           | What can we automate?                                       | Reconciliation walkthrough and integration documentation |
+| The company is expanding overseas   | How will we receive, hold and pay out different currencies? | International payments and multicurrency use cases       |
+| Engineering is evaluating providers | How would this work with our existing systems?              | Technical evaluation guide and API tutorial              |
 
 The links would work in both directions. Someone arriving through the reconciliation article could step back and explore the broader financial operations guide. Someone who already knew exactly what they needed could go straight to the technical material.
 
@@ -213,7 +228,7 @@ I had some promising alternatives. The UK research showed an estimated 480 month
 
 I’d build the UK brief around what founders need to do with their money. Can a customer pay me in pounds? What local account details can I provide? Can I hold a balance in euros? How would I pay a supplier using Faster Payments? I’d have the UK product and compliance teams verify the answers, eligibility requirements and permitted language before publication.
 
-The Waikay knowledge maps helped expand the list of questions. The US map flagged cash management and expense management. The UK map surfaced currency exchange, IBANs and availability. Each was a lead worth investigating. The UK map also flagged commodities and travel insurance, which gives you some idea of the editorial discretion required when using these tools.
+The [Waikay](https://waikay.io) knowledge maps helped expand the list of questions. The US map flagged cash management and expense management. The UK map surfaced currency exchange, IBANs and availability. Each was a lead worth investigating. The UK map also flagged commodities and travel insurance, which gives you some idea of the editorial discretion required when using these tools.
 
 There was a technical consideration as well. In the crawl I reviewed, I didn’t find the UK Treasury URL in the observed sitemap or detect hreflang annotations for the page. I’d verify both findings against the live implementation and check which URLs Google was indexing and serving in each market before commissioning additional localized pages.
 
@@ -231,16 +246,16 @@ I’d start by reviewing what Stripe already had. If an existing page could do t
 
 The proposal included twelve pieces of content over six months, supported by technical work, digital PR, measurement and periodic reviews.
 
-| Month | Pieces | Proposed releases |
-|---|---:|---|
-| 1 | 1 | Founder eligibility and capabilities FAQ |
-| 2 | 3 | Financial journey guide and separate US and UK account selection pages |
-| 3 | 1 | International payments and multicurrency use case |
-| 4 | 2 | Financial operations after funding and payment reconciliation guides |
-| 5 | 4 | Account comparison, technical integration, international expansion and multicurrency accounting |
-| 6 | 1 | Developer tutorial covering supported APIs and integrations |
+| Month | Pieces | Proposed releases                                                                               |
+| ----- | -----: | ----------------------------------------------------------------------------------------------- |
+| 1     |      1 | Founder eligibility and capabilities FAQ                                                        |
+| 2     |      3 | Financial journey guide and separate US and UK account selection pages                          |
+| 3     |      1 | International payments and multicurrency use case                                               |
+| 4     |      2 | Financial operations after funding and payment reconciliation guides                            |
+| 5     |      4 | Account comparison, technical integration, international expansion and multicurrency accounting |
+| 6     |      1 | Developer tutorial covering supported APIs and integrations                                     |
 
-I’d use the first month to establish the crawl and measurement baselines, agree on market-specific terminology and identify existing Stripe resources that could link to the new material. I’d involve communications in identifying opportunities for subject matter experts to contribute to the publications founders were already consulting.
+I’d use the first month to establish the crawl and measurement baselines, agree on market-specific terminology and identify existing Stripe resources that could link to the new material. I’d involve communications in identifying opportunities for subject matter experts to contribute to the publications founders were already consulting.[Semrush](https://www.semrush.com/)
 
 That earlier question about who makes the decision also influenced the mix of formats. By month five, the person assembling a shortlist would have a comparison guide to share with colleagues. The technical evaluation guide and month-six tutorial would give the engineer reviewing that shortlist a way to investigate the implementation.
 
@@ -256,12 +271,12 @@ The first question I’d bring to Stripe’s analytics team would be what consti
 
 Then I’d work backward.
 
-| Question | Evidence I’d review |
-|---|---|
-| Are we reaching founders earlier? | Search Console impressions and clicks for relevant nonbranded query groups, by market and landing page |
-| Are we helping them evaluate Treasury? | Progression from guides to eligibility information, product pages and relevant documentation |
-| Are qualified prospects taking action? | Eligible account starts, onboarding progression and qualified sales contacts where measurable |
-| Are AI answers improving? | Repeated discovery prompts, mentions, linked citations, audience accuracy and country-specific claims |
+| Question                               | Evidence I’d review                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Are we reaching founders earlier?      | Search Console impressions and clicks for relevant nonbranded query groups, by market and landing page |
+| Are we helping them evaluate Treasury? | Progression from guides to eligibility information, product pages and relevant documentation           |
+| Are qualified prospects taking action? | Eligible account starts, onboarding progression and qualified sales contacts where measurable          |
+| Are AI answers improving?              | Repeated discovery prompts, mentions, linked citations, audience accuracy and country-specific claims  |
 
 I’d also ask the sales team a question that’s difficult to answer with web analytics alone. Who first suggested putting Stripe on the shortlist? If an accountant found our reconciliation guide and a founder contacted sales two weeks later from a different device, I’d have very little chance of piecing that story together from the founder’s visit alone.
 
@@ -289,10 +304,10 @@ I’d want to know who was likely to narrow the field to three providers and whe
 
 *What is the best bank account for a startup founder?*
 
----
+***
 
 ### Research notes
 
-- **Organic search.** Semrush US and UK organic positions exports dated November 1, 2026, downloaded November 2. I divided the sum of the Traffic column for matching rows by the sum for all rows in each export. The first pass matched “stripe” anywhere in the query, regardless of capitalization. The second US calculation included “streipe” and left “sriped” unclassified. These recalculated figures supersede the approximate 86% in my original proposal.
-- **Search results and AI responses.** Three Google checks on November 2 and nine logged ChatGPT and Perplexity runs on November 3. The latter used ChatGPT Temporary Chat with personalization off and a logged-out Perplexity session. The separate product description review included Sonar, ChatGPT, Gemini and Claude. Waikay knowledge maps were dated November 4. These observations reflect the samples and dates reviewed.
-- **Scope.** Search volume and difficulty are third-party estimates. The six-month calendar represents the proposed sequence of work. Sample performance figures in the planning workbook were illustrative and are excluded from this case study.
+* **Organic search.** Semrush US and UK organic positions exports dated November 1, 2026, downloaded November 2. I divided the sum of the Traffic column for matching rows by the sum for all rows in each export. The first pass matched “stripe” anywhere in the query, regardless of capitalization. The second US calculation included “streipe” and left “sriped” unclassified. These recalculated figures supersede the approximate 86% in my original proposal.
+* **Search results and AI responses.** Three Google checks on November 2 and nine logged ChatGPT and Perplexity runs on November 3. The latter used ChatGPT Temporary Chat with personalization off and a logged-out Perplexity session. The separate product description review included Sonar, ChatGPT, Gemini and Claude. Waikay knowledge maps were dated November 4. These observations reflect the samples and dates reviewed.
+* **Scope.** Search volume and difficulty are third-party estimates. The six-month calendar represents the proposed sequence of work. Sample performance figures in the planning workbook were illustrative and are excluded from this case study.
