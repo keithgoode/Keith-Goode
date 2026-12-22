@@ -48,6 +48,8 @@ const authorProfileUrl = new URL('/about/', Astro.site).href;
 const fullTitle = title === 'Keith L. Goode' ? title : `${title} | Keith L. Goode`;
 const socialTitle = ogTitle && ogTitle.trim() !== '' ? ogTitle.trim() : fullTitle;
 const socialDescription = ogDescription && ogDescription.trim() !== '' ? ogDescription.trim() : description;
+const isProductionSite = import.meta.env.PROD && import.meta.env.PUBLIC_STAGING !== 'true';
+const gaMeasurementId = 'G-50F1H1MG0E';
 ---
 <!doctype html>
 <html lang="en">
@@ -107,6 +109,19 @@ const socialDescription = ogDescription && ogDescription.trim() !== '' ? ogDescr
     <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={resolvedImageAlt} />
+
+    <!-- Google Analytics 4 (production only; excluded from staging & dev) -->
+    {isProductionSite && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+        <script is:inline define:vars={{ gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', gaMeasurementId);
+        </script>
+      </>
+    )}
 
     <slot name="head" />
   </head>
