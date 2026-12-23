@@ -28,6 +28,7 @@ outcomes:
     label: Phased 6-month US & UK content roadmap
   - metric: 2 markets
     label: US & UK organic and AI visibility strategy
+ogImage: /images/case-studies/Beyond-branded-search_-Stripe-Treasury.png
 featured: true
 draft: false
 ---
