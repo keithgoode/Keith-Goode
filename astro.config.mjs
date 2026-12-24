@@ -9,6 +9,9 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: {
+    format: 'directory',
+    inlineStylesheets: 'always',
+  },
   integrations: isStaging ? [] : [sitemap()],
 });

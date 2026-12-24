@@ -1,3 +1,13 @@
+/* Metric-adjusted Arial fallback for Source Sans 3 to prevent web-font layout shift (CLS) */
+@font-face {
+  font-family: 'Source Sans 3 Fallback';
+  src: local('Arial');
+  size-adjust: 93.4%;
+  ascent-override: 105%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Keith L. Goode brand palette (source: Brand Library, Figma) */
   --obsidian: #171C1E;
@@ -33,7 +43,7 @@
 
   /* Type */
   --font-heading: 'Trebuchet MS', Arial, sans-serif;
-  --font-body: 'Source Sans 3 Variable', Arial, sans-serif;
+  --font-body: 'Source Sans 3 Variable', 'Source Sans 3 Fallback', Arial, sans-serif;
 
   --measure: 68ch;
   --wrap: 1120px;

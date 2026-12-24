@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import symbolDark from '../assets/kg-symbol-dark.png';
+
 const nav = [
   { href: '/', label: 'Home', exact: true },
   { href: '/articles/', label: 'Articles' },
@@ -13,7 +16,18 @@ const isCurrent = (href: string, exact?: boolean) =>
   <div class="wrap bar">
     <!-- Reversed lockup: dark symbol + Trebuchet MS Bold wordmark on Obsidian Charcoal -->
     <a class="lockup" href="/" aria-label="Keith L. Goode, home">
-      <img src="/images/kg-symbol-dark.png" alt="" width="32" height="44" />
+      <Image
+        src={symbolDark}
+        alt=""
+        width={32}
+        height={44}
+        widths={[32, 64]}
+        sizes="32px"
+        format="webp"
+        quality={90}
+        loading="eager"
+        decoding="sync"
+      />
       <span class="wordmark">Keith L. Goode</span>
     </a>
 
