@@ -7,12 +7,12 @@ This is a personal portfolio and publishing site for Keith L. Goode. I collect a
 
 ## Analytics cookies (opt-in only)
 
-This site uses **Google Analytics 4 (GA4)** solely to understand which articles and case studies visitors find useful.
+This site uses **Google Analytics 4 (GA4)** and **Microsoft Clarity** solely to understand which articles and case studies visitors find useful and how pages perform.
 
-- **Off by default:** Google Analytics scripts and cookies (`_ga`, `_ga_*`) are **not** loaded unless you explicitly click **Accept analytics** in the cookie banner.
+- **Off by default:** Google Analytics (`_ga`, `_ga_*`) and Microsoft Clarity (`_clck`, `_clsk`) scripts and cookies are **not** loaded unless you explicitly click **Accept analytics** in the cookie banner.
 - **Global Privacy Control (GPC):** If your browser sends a Global Privacy Control signal, analytics is automatically declined without showing the banner.
 - **No advertising tracking:** Ad storage, ad user data, and ad personalization are permanently disabled.
-- **Revoke anytime:** You can change or withdraw your consent at any time using the button below or the **Cookie preferences** link in the site footer. Declining clears any existing Google Analytics cookies from this domain.
+- **Revoke anytime:** You can change or withdraw your consent at any time using the button below or the **Cookie preferences** link in the site footer. Declining clears any existing Google Analytics and Microsoft Clarity cookies from this domain.
 
 ## Functional browser storage
 

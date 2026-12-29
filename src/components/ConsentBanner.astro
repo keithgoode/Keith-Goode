@@ -14,7 +14,7 @@ const { gaMeasurementId, enableGa } = Astro.props;
 >
   <div class="wrap consent-inner">
     <p class="consent-copy">
-      This site uses Google Analytics only if you opt in, to understand which articles and case studies are most useful.
+      This site uses Google Analytics and Microsoft Clarity only if you opt in, to understand which articles and case studies are most useful.
       No advertising cookies are used. <a href="/privacy/">Privacy &amp; cookies</a>.
     </p>
     <div class="consent-actions">
@@ -53,15 +53,24 @@ const { gaMeasurementId, enableGa } = Astro.props;
       document.head.appendChild(s);
     }
 
-    function clearGaCookies() {
+    function clearAnalyticsCookies() {
       window['ga-disable-' + gaMeasurementId] = true;
+      if (typeof window.clarity === 'function') {
+        try { window.clarity('consent', false); } catch (e) {}
+      }
       var host = location.hostname;
       var parts = host.split('.');
       var domains = [host];
       if (parts.length >= 2) domains.push('.' + parts.slice(-2).join('.'));
       document.cookie.split(';').forEach(function (c) {
         var name = c.split('=')[0].trim();
-        if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+        if (
+          name === '_ga' ||
+          name.indexOf('_ga_') === 0 ||
+          name === '_gid' ||
+          name === '_clck' ||
+          name === '_clsk'
+        ) {
           document.cookie = name + '=; Max-Age=0; path=/';
           domains.forEach(function (d) {
             document.cookie = name + '=; Max-Age=0; path=/; domain=' + d;
@@ -101,12 +110,13 @@ const { gaMeasurementId, enableGa } = Astro.props;
         setStored('granted');
         hideBanner();
         loadGA();
+        window.dispatchEvent(new CustomEvent('kg:consent-granted'));
       });
     }
     if (declineBtn) {
       declineBtn.addEventListener('click', function () {
         setStored('denied');
-        clearGaCookies();
+        clearAnalyticsCookies();
         hideBanner();
       });
     }

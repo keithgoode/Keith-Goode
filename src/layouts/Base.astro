@@ -111,6 +111,40 @@ const gaMeasurementId = 'G-50F1H1MG0E';
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={resolvedImageAlt} />
 
+    {isProductionSite && (
+      <script is:inline>
+        // Microsoft Clarity for https://keithgoode.com/ — opt-in only and deferred until idle to protect Core Web Vitals
+        (function () {
+          var loaded = false;
+          function injectClarity() {
+            if (loaded) return;
+            loaded = true;
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "100qn4mwekz");
+            window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+          }
+          function scheduleClarity() {
+            var run = function () {
+              if ("requestIdleCallback" in window) {
+                window.requestIdleCallback(injectClarity, { timeout: 2500 });
+              } else {
+                setTimeout(injectClarity, 1500);
+              }
+            };
+            if (document.readyState === "complete") run();
+            else window.addEventListener("load", run, { once: true });
+          }
+          try {
+            if (localStorage.getItem("kg-consent") === "granted") scheduleClarity();
+          } catch (e) {}
+          window.addEventListener("kg:consent-granted", injectClarity);
+        })();
+      </script>
+    )}
+
     <slot name="head" />
   </head>
   <body>
