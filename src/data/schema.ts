@@ -156,6 +156,45 @@ export interface CollectionPageOptions {
   items: CollectionItem[];
 }
 
+export interface FaqEntry {
+  question: string;
+  answerHtml: string;
+}
+
+export interface FaqPageOptions {
+  siteUrl: string;
+  pageUrl: string;
+  title: string;
+  description: string;
+  items: FaqEntry[];
+}
+
+export function buildFaqPageSchema({
+  siteUrl,
+  pageUrl,
+  title,
+  description,
+  items,
+}: FaqPageOptions) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faqpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    author: buildAuthorRef(siteUrl),
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answerHtml,
+      },
+    })),
+  };
+}
+
 export function buildCollectionPageSchema({
   siteUrl,
   pageUrl,

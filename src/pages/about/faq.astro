@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import AboutNav from '../../components/AboutNav.astro';
+import faq from '../../../content/pages/faq.json';
+import { buildFaqPageSchema } from '../../data/schema';
+
+const faqData = faq as typeof faq & {
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+};
+
+const siteUrl = Astro.site?.href ?? 'https://keithgoode.com/';
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderInlineMarkdown(text: string, absoluteUrls = false): string {
+  const escaped = escapeHtml(text);
+  return escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, rawHref: string) => {
+    const isExternal = /^https?:\/\//i.test(rawHref);
+    const href = absoluteUrls && !isExternal ? new URL(rawHref, siteUrl).href : rawHref;
+    const rel = isExternal ? ' rel="noopener noreferrer"' : '';
+    return `<a href="${href}"${rel}>${label}</a>`;
+  });
+}
+
+const allItems = faqData.sections.flatMap((section) =>
+  section.items.map((item) => ({
+    question: item.question,
+    answerHtml: renderInlineMarkdown(item.answer, true),
+  }))
+);
+
+const faqSchema = buildFaqPageSchema({
+  siteUrl,
+  pageUrl,
+  title: faqData.title,
+  description: faqData.description,
+  items: allItems,
+});
+---
+<Base
+  title={faqData.title}
+  description={faqData.description}
+  ogTitle={faqData.ogTitle}
+  ogDescription={faqData.ogDescription}
+  image={faqData.ogImage}
+  imageAlt={faqData.ogImageAlt}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <AboutNav />
+
+  <section class="section">
+    <div class="wrap prose faq-body">
+      {faqData.eyebrow && <p class="eyebrow">{faqData.eyebrow}</p>}
+      <h1>{faqData.title}</h1>
+      {faqData.intro && <p class="faq-intro">{faqData.intro}</p>}
+
+      {faqData.sections.map((section, sIdx) => (
+        <section class="faq-group" aria-labelledby={`faq-sec-${sIdx}`}>
+          <h2 id={`faq-sec-${sIdx}`}>
+            <span class="faq-sec-num" aria-hidden="true">{String(sIdx + 1).padStart(2, '0')}</span>
+            {section.heading}
+          </h2>
+          <div class="faq-list">
+            {section.items.map((item) => (
+              <article class="faq-item">
+                <h3>{item.question}</h3>
+                <p set:html={renderInlineMarkdown(item.answer)} />
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <aside class="faq-cta on-dark">
+        <h2>{faqData.ctaHeading || "Want to talk through your team's roadmap?"}</h2>
+        <a class="faq-cta-btn" href={faqData.ctaUrl || '/contact/'}>
+          {faqData.ctaLabel || "Let's Talk"}
+        </a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-intro {
+    font-size: 1.18rem;
+    color: var(--text-muted);
+    margin-bottom: 2.25rem;
+  }
+  .faq-group {
+    margin-top: 2.75rem;
+  }
+  .faq-group h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--rule);
+    color: var(--heading-2);
+  }
+  .faq-sec-num {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--illuminated-blue);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .faq-item {
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 1.35rem 1.5rem;
+  }
+  .faq-item h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--heading);
+  }
+  .faq-item p {
+    margin: 0;
+  }
+
+  .faq-cta {
+    margin-top: 3.5rem;
+    padding: 2rem;
+    background: var(--obsidian);
+    color: var(--mineral-white);
+    border-top: 3px solid var(--illuminated-blue);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+  .faq-cta h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+    color: var(--mineral-white);
+  }
+  .faq-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0.75rem 1.5rem;
+    background: var(--mineral-white);
+    color: var(--obsidian);
+    border: 1px solid var(--mineral-white);
+    box-shadow: 2px 2px 0 0 var(--illuminated-blue);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+  .faq-cta-btn:hover {
+    color: var(--obsidian);
+    box-shadow: 2px 2px 0 0 var(--light-gray);
+  }
+</style>

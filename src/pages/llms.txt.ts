@@ -23,6 +23,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Home](${origin}/): Overview of Keith L. Goode’s focus on search infrastructure, AI discoverability, and digital strategy.`,
     `- [About Keith](${origin}/about/): Personal background, leadership philosophy, literature roots, and systems thinking.`,
     `- [Professional Experience](${origin}/about/experience/): 20+ year career history across The Permanente Medical Group, Cox Automotive / Dealer.com, IBM, seoClarity, Dell, Builder Homesite, and HomeAway.`,
+    `- [Frequently Asked Questions](${origin}/about/faq/): Answers on leadership and buy-in, technical and AI search prioritization, and cross-functional working style.`,
     `- [Publications & Inventions](${origin}/about/publications-and-inventions/): Book contributions (SEO in 2027, SEO in 2026, 12 Habits of Successful SEOs, SEO in 2022), IBM U.S. Patent 11,657,226 B2, IBM technical disclosure IPCOM000265188D, and archived external articles.`,
     `- [Speaking & Education](${origin}/about/speaking-and-education/): Filterable archive of 40+ talks, podcasts, videos, press mentions, and industry awards.`,
     `- [Let's Talk](${origin}/contact/): Contact page for speaking, media commentary, and enterprise search inquiries.`,
