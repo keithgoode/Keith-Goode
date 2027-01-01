@@ -1,7 +1,7 @@
 ---
 title: About Keith
 eyebrow: About
-description: 'Curiosity, leadership, literature, systems thinking, and reinvention — the personal story of Keith L. Goode.'
+description: 'Curiosity, leadership, literature, systems thinking, and reinvention — the personal story of Keith Goode.'
 ---
 
 I come from humble beginnings in the beautiful Blue Ridge Mountains of Western North Carolina. It's a part of the world that lends itself to contemplation, where the mountains seem to recede endlessly into successive shades of blue and where, occasionally, the simplest pleasures are the most profound.

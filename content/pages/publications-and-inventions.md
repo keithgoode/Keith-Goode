@@ -1,7 +1,7 @@
 ---
 title: Publications & Inventions
 eyebrow: About
-description: Book contributions, online publications, IBM patent, and technical disclosures by Keith L. Goode.
+description: Book contributions, online publications, IBM patent, and technical disclosures by Keith Goode.
 ---
 How do you make a case for SEO when a dozen other projects are competing for the same engineering team? That question has followed me through much of my career. It’s also a thread running through my contributions to David Bain’s *SEO in* series, from deciding which projects to fund to explaining why search still deserves a seat at the table as AI changes how people find information.
 

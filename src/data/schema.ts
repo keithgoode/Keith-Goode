@@ -11,8 +11,8 @@ export function buildPersonSchema({ siteUrl, imageUrl }: PersonOptions) {
   return {
     '@type': 'Person',
     '@id': `${normalizedSite}#person`,
-    name: 'Keith L. Goode',
-    alternateName: 'Keith Goode',
+    name: 'Keith Goode',
+    alternateName: 'Keith L. Goode',
     url: normalizedSite,
     ...(imageUrl ? { image: imageUrl } : {}),
     description:
@@ -107,8 +107,8 @@ export function buildAuthorRef(siteUrl: string) {
   return {
     '@type': 'Person',
     '@id': `${normalizedSite}#person`,
-    name: 'Keith L. Goode',
-    alternateName: 'Keith Goode',
+    name: 'Keith Goode',
+    alternateName: 'Keith L. Goode',
     url: normalizedSite,
   };
 }

@@ -3,7 +3,7 @@ title: Privacy & Cookies
 eyebrow: Legal
 description: How keithgoode.com handles cookies, analytics consent, embedded video, and contact inquiries.
 ---
-This is a personal portfolio and publishing site for Keith L. Goode. I collect as little data as possible and do not sell personal information or run advertising trackers.
+This is a personal portfolio and publishing site for Keith Goode. I collect as little data as possible and do not sell personal information or run advertising trackers.
 
 ## Analytics cookies (opt-in only)
 

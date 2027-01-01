@@ -12,15 +12,15 @@ export const GET: APIRoute = async ({ site }) => {
   const fmtDate = (d: Date) => d.toISOString().slice(0, 10);
 
   const lines: string[] = [
-    '# Keith L. Goode',
+    '# Keith Goode',
     '',
     '> Enterprise SEO, AI discoverability, and digital product strategy leader with 20+ years in search and scalable web architecture.',
     '',
-    'Keith L. Goode (also known as Keith Goode) is a Senior Product Manager specializing in Platform & Discovery Systems, Technical SEO, AI discoverability (GEO/AIO), Content Strategy, and scalable web architecture. He is based in Round Rock, Texas, and leads Goode Search.',
+    'Keith Goode (also known as Keith L. Goode) is a Senior Product Manager specializing in Platform & Discovery Systems, Technical SEO, AI discoverability (GEO/AIO), Content Strategy, and scalable web architecture. He is based in Round Rock, Texas, and leads Goode Search.',
     '',
     '## Core Pages',
     '',
-    `- [Home](${origin}/): Overview of Keith L. Goode’s focus on search infrastructure, AI discoverability, and digital strategy.`,
+    `- [Home](${origin}/): Overview of Keith Goode’s focus on search infrastructure, AI discoverability, and digital strategy.`,
     `- [About Keith](${origin}/about/): Personal background, leadership philosophy, literature roots, and systems thinking.`,
     `- [Professional Experience](${origin}/about/experience/): 20+ year career history across The Permanente Medical Group, Cox Automotive / Dealer.com, IBM, seoClarity, Dell, Builder Homesite, and HomeAway.`,
     `- [Frequently Asked Questions](${origin}/about/faq/): Answers on leadership and buy-in, technical and AI search prioritization, and cross-functional working style.`,

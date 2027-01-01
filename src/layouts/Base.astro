@@ -22,7 +22,7 @@ interface Props {
 
 const {
   title,
-  description = 'Keith L. Goode: search, AI visibility, and digital strategy.',
+  description = 'Keith Goode: search, AI visibility, and digital strategy.',
   ogTitle,
   ogDescription,
   type = 'website',
@@ -36,7 +36,7 @@ const {
 } = Astro.props;
 
 const resolvedImage = image && image.trim() !== '' ? image.trim() : '/og-image.png';
-const resolvedImageAlt = imageAlt && imageAlt.trim() !== '' ? imageAlt.trim() : 'Keith L. Goode: Search, AI Visibility, and Digital Strategy';
+const resolvedImageAlt = imageAlt && imageAlt.trim() !== '' ? imageAlt.trim() : 'Keith Goode: Search, AI Visibility, and Digital Strategy';
 const isDefaultImage = resolvedImage === '/og-image.png';
 const ogImage = new URL(resolvedImage, Astro.site).href;
 const ogImageType = ogImage.endsWith('.jpg') || ogImage.endsWith('.jpeg')
@@ -46,7 +46,7 @@ const ogImageType = ogImage.endsWith('.jpg') || ogImage.endsWith('.jpeg')
     : 'image/png';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const authorProfileUrl = new URL('/about/', Astro.site).href;
-const fullTitle = title === 'Keith L. Goode' ? title : `${title} | Keith L. Goode`;
+const fullTitle = title === 'Keith Goode' || title === 'Keith L. Goode' ? 'Keith Goode' : `${title} | Keith Goode`;
 const socialTitle = ogTitle && ogTitle.trim() !== '' ? ogTitle.trim() : fullTitle;
 const socialDescription = ogDescription && ogDescription.trim() !== '' ? ogDescription.trim() : description;
 const isProductionSite = import.meta.env.PROD && import.meta.env.PUBLIC_STAGING !== 'true';
@@ -72,7 +72,7 @@ const gaMeasurementId = 'G-50F1H1MG0E';
 
     <!-- Open Graph -->
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Keith L. Goode" />
+    <meta property="og:site_name" content="Keith Goode" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
