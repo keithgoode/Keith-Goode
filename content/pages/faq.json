@@ -23,6 +23,10 @@
         {
           "question": "How do you prioritize what goes to dev and content after an audit?",
           "answer": "First, I filter findings through my [Search Experience Framework](/articles/seo-framework-strategy-meaningful-tasks/) to separate meaningful search work from checklist noise. Then I run what's left through a [Level of Effort / Level of Impact (LOE/LOI) matrix](/articles/seo-framework-strategy-meaningful-tasks/#which-stories-would-you-work-on-first) so engineering and content teams tackle high-impact fixes that realistically fit their bandwidth."
+        },
+        {
+          "question": "Do you approach AEO, AIO, or GEO differently than traditional SEO?",
+          "answer": "Short answer (in classic SEO fashion): it depends. Technically, they're virtually indistinguishable: is the content discoverable, crawlable, and indexable, does it render cleanly without heavy JavaScript, are bots allowed in, do internal links make topical relationships clear, and is the site fast? Content should be the same too, especially if you're already building for E-E-A-T and real user value, though brand strength now plays a bigger visible role in LLM citations. Where things genuinely diverge is measurement: right now, AI answers mostly absorb top-of-funnel queries that wouldn't convert immediately anyway, so traditional last-click attribution breaks down early on. Bottom line, if you've done good SEO, you're already built to show up in LLMs."
         }
       ]
     },
