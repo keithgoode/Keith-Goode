@@ -10,6 +10,10 @@
         {
           "question": "How do you deal with shifting priorities or shrinking budgets?",
           "answer": "Budget promised in January can vanish by June, so I keep a rolling backlog of lower-effort items already scored through the [LOE/LOI matrix](/articles/seo-framework-strategy-meaningful-tasks/#which-stories-would-you-work-on-first) and sized for [two-week sprints](/articles/pubcon-florida-follow-up-sprint-sizing/). When big initiatives get frozen, those fill the gaps. Smaller wins beat zero momentum every time—a principle I also explore in my chapter of [SEO in 2027](/about/publications-and-inventions/)."
+        },
+        {
+          "question": "How do you communicate the progress of your work to leadership?",
+          "answer": "Before building any report, I ask executives which metrics actually matter to them. Keyword rankings and generic traffic charts rarely cut it in the C-suite, so I tie organic performance directly to revenue and bottom-line impact. I cap executive reporting at three top-level KPIs, skip the vanity-metric clutter, and deliver it on a predictable cadence in a format they can scan in under a minute."
         }
       ]
     },
